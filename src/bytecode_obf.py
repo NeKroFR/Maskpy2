@@ -277,7 +277,7 @@ def _build_trampoline(func_name, encrypted, salt, variant, params, returns, call
           'hv', 'bi', 'pm', 'st', 'ic', 'o', 'x', 'r', 'j', 'idx',
           'up', 'out', 'pos', 'val', 'sh', 'co', 'f', 'kw', 'ak',
           'cm', 'fo', 'fp', 'kg', 'ks', 'kb', 'mac', 'mv',
-          'q1', 'q2', 'q3', 'q4', 'q5']}
+          'q1', 'q2', 'q3', 'q4', 'q5', 'sys', 'mon', 'gt', 'ti']}
     fk = [v['q1'], v['q2'], v['q3'], v['q4'], v['q5']]
 
     lines = [f"def {func_name}({params}){returns}:"]
@@ -286,9 +286,18 @@ def _build_trampoline(func_name, encrypted, salt, variant, params, returns, call
     str_sys = _obf_str('sys')
     str_gt = _obf_str('gettrace')
     str_gp = _obf_str('getprofile')
-    lines.append(
-        f"    if getattr(__import__({str_sys}), {str_gt})() or "
-        f"getattr(__import__({str_sys}), {str_gp})(): raise {decoy}()")
+    str_mon = _obf_str('monitoring')
+    str_gtool = _obf_str('get_tool')
+    lines.extend([
+        f"    {v['sys']} = __import__({str_sys})",
+        f"    if getattr({v['sys']}, {str_gt})() or getattr({v['sys']}, {str_gp})(): raise {decoy}()",
+        f"    {v['mon']} = getattr({v['sys']}, {str_mon}, None)",
+        f"    if {v['mon']} is not None:",
+        f"        {v['gt']} = getattr({v['mon']}, {str_gtool}, None)",
+        f"        if {v['gt']} is not None:",
+        f"            for {v['ti']} in range(6):",
+        f"                if {v['gt']}({v['ti']}) is not None: raise {decoy}()",
+    ])
 
     # block 1: loads (shuffled)
     loads = [
