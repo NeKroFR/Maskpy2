@@ -1,8 +1,8 @@
 import ast
-import hashlib
 import math
 import random
 import struct
+import types
 
 _BUILTIN_NAMES = (
     'list', 'bytes', 'bytearray', 'range', 'len', 'getattr', 'setattr',
@@ -40,7 +40,8 @@ _SAFE_TO_WITHHOLD = {
 def vm_obfuscate_function(func_source, func_name, vm_count=0, builtins_name=None,
                            module_names=None):
     from vm_compiler import VMCompiler, OP, _NO_OPERAND, _U8_OPERAND, _U16_OPERAND, _U8U8_OPERAND
-    from vm_crypto import (xtea_encrypt_bytes, siphash, derive_vm_key, MASK64)
+    from vm_crypto import (xtea_encrypt_bytes, derive_vm_key, MASK64,
+                           vm_integrity, derive_bind_byte)
     from vm_interp import generate_opcode_table, generate_chain_seed
     from vm_splitter import split_instructions
     from vm_compound import fuse_opcodes
@@ -62,6 +63,8 @@ def vm_obfuscate_function(func_source, func_name, vm_count=0, builtins_name=None
 
     master_seed = random.randint(0, MASK64)
     siphash_key = bytes(random.randint(0, 255) for _ in range(16))
+    mac_key = bytes(random.randint(0, 255) for _ in range(32))
+    chain_key = bytes(random.randint(0, 255) for _ in range(32))
 
     # try/except and loops stay in one VM; the splitter cannot safely spread
     # a back-edge across dispatch entries
@@ -104,13 +107,29 @@ def vm_obfuscate_function(func_source, func_name, vm_count=0, builtins_name=None
             inverse_table[logical] = i
         permuted_bytecode = _apply_permutation(bytecode, segment_ir, all_ops,
                                                 inverse_table, _NO_OPERAND, _U8_OPERAND, _U16_OPERAND, _U8U8_OPERAND)
-        permuted_bytecode = _apply_morph_corruption(permuted_bytecode, segment_ir, all_ops,
-                                                     _NO_OPERAND, _U8_OPERAND, _U16_OPERAND, _U8U8_OPERAND)
-
+        # MORPH encoding depends on an integrity-derived byte. To avoid a
+        # fixed-point equation, the segment tag is computed over the raw
+        # bytecode with the MORPH mask/target bytes zeroed; those bytes are
+        # still covered by the chained tag below.
+        morph_sites = [(pos + 3, target) for pos, target, _raw in
+                       _iter_morph_sites(permuted_bytecode, segment_ir, all_ops,
+                                         _NO_OPERAND, _U8_OPERAND, _U16_OPERAND,
+                                         _U8U8_OPERAND)]
         chain_seed = generate_chain_seed(master_seed ^ (vm_id * 0x1337CAFE))
-        encrypted_code = _chain_encrypt(permuted_bytecode, chain_seed[:])
+        encrypted_raw = _chain_encrypt(permuted_bytecode, chain_seed[:])
+        zeroed = bytearray(encrypted_raw)
+        for mask_pos, target in morph_sites:
+            zeroed[mask_pos] = 0
+            if target < len(zeroed):
+                zeroed[target] = 0
+        integrity = vm_integrity(mac_key, vm_id, bytes(zeroed))
+        bind = derive_bind_byte(integrity)
+        plain_bytecode = _apply_morph_corruption(
+            permuted_bytecode, segment_ir, all_ops,
+            _NO_OPERAND, _U8_OPERAND, _U16_OPERAND, _U8U8_OPERAND,
+            mask_key=bind)
+        encrypted_code = _chain_encrypt(plain_bytecode, chain_seed[:])
         xtea_key = derive_vm_key(master_seed, siphash_key, vm_id)
-        integrity = siphash(siphash_key, encrypted_code)
         xtea_encrypted = xtea_encrypt_bytes(encrypted_code, xtea_key)
 
         vm_data.append({
@@ -118,10 +137,13 @@ def vm_obfuscate_function(func_source, func_name, vm_count=0, builtins_name=None
             'opcode_table': opcode_table,
             # the runtime keystream seed is bound to the integrity tag, so
             # patching the bytecode yields garbage instead of just a failed check
-            'chain_seed': [word ^ integrity for word in chain_seed],
+            'chain_seed': [word ^ int.from_bytes(integrity[:8], 'little') for word in chain_seed],
             'xtea_key': xtea_key,
             'bytecode': list(xtea_encrypted),
+            'plain_bytecode': list(plain_bytecode),
             'integrity': integrity,
+            'morph_sites': morph_sites,
+            'mask_key': bind,
             'code_len': len(encrypted_code),
             'used_ops': used,
         })
@@ -132,7 +154,8 @@ def vm_obfuscate_function(func_source, func_name, vm_count=0, builtins_name=None
     interp_src, vm_name = _generate_multi_interp(
         vm_data=vm_data,
         opcode_defs=all_ops,
-        siphash_key=siphash_key,
+        mac_key=mac_key,
+        chain_key=chain_key,
         constants=result.constants,
         names=result.names,
         num_locals=result.num_locals,
@@ -329,8 +352,8 @@ def _insert_morph_preamble(ir, rng):
     return morph_preamble + new_ir
 
 
-def _apply_morph_corruption(bytecode, ir, op_map, no_op, u8_op, u16_op, u8u8_op):
-    """Pre-XOR MORPH target bytes so runtime MORPH restores them."""
+def _iter_morph_sites(bytecode, ir, op_map, no_op, u8_op, u16_op, u8u8_op):
+    """Yield ``(morph_offset, target, raw_mask)`` for each MORPH instruction."""
     xfer_no = {'VM_YIELD', 'HALT', 'NOP', 'POP_EXCEPT'}
     xfer_u8 = {'XFER_PUSH_SHARED', 'XFER_POP_SHARED',
                 'REG_PUSH', 'REG_POP', 'LOAD_ADD', 'LOAD_SUB', 'DUP_STORE', 'LOAD_CMP'}
@@ -338,7 +361,6 @@ def _apply_morph_corruption(bytecode, ir, op_map, no_op, u8_op, u16_op, u8u8_op)
     reg_u8u8 = {'REG_LOAD', 'REG_STORE', 'REG_MOV', 'REG_ADD', 'REG_SUB',
                  'PUSH_STORE', 'LOAD2'}
 
-    out = bytearray(bytecode)
     pos = 0
     for instr in ir:
         if instr[0] == 'LABEL':
@@ -347,10 +369,9 @@ def _apply_morph_corruption(bytecode, ir, op_map, no_op, u8_op, u16_op, u8u8_op)
         if op not in op_map:
             continue
         if op == 'MORPH':
-            target = out[pos + 1] | (out[pos + 2] << 8)
-            mask = out[pos + 3]
-            if target < len(out):
-                out[target] ^= mask
+            target = bytecode[pos + 1] | (bytecode[pos + 2] << 8)
+            raw = bytecode[pos + 3]
+            yield pos, target, raw
             pos += 4
         elif op in no_op or op in xfer_no:
             pos += 1
@@ -362,6 +383,21 @@ def _apply_morph_corruption(bytecode, ir, op_map, no_op, u8_op, u16_op, u8u8_op)
             pos += 3
         else:
             pos += 1
+
+
+def _apply_morph_corruption(bytecode, ir, op_map, no_op, u8_op, u16_op, u8u8_op,
+                            mask_key=0):
+    """Pre-XOR MORPH target bytes so runtime MORPH restores them.
+
+    The stored mask is XOR-bound with ``mask_key``; the target itself is
+    corrupted with the raw mask, so the runtime needs the recovered key.
+    """
+    out = bytearray(bytecode)
+    for pos, target, raw in _iter_morph_sites(bytecode, ir, op_map, no_op,
+                                               u8_op, u16_op, u8u8_op):
+        if target < len(out):
+            out[target] ^= raw
+        out[pos + 3] = raw ^ mask_key
     return bytes(out)
 
 
@@ -470,11 +506,70 @@ def _make_dynamic_handler(op_name, func_name):
     return None
 
 
-def _generate_multi_interp(vm_data, opcode_defs, siphash_key, constants, names,
+def _emit_trace_guard(append, builtins_name, decoy, indent):
+    """Emit the gettrace/getprofile/sys.monitoring guard at ``indent``."""
+    append(f"{indent}_gsys = {builtins_name}['__import__']('sys')")
+    append(f"{indent}if getattr(_gsys, 'gettrace')() or getattr(_gsys, 'getprofile')():")
+    append(f"{indent}    raise {decoy}()")
+    append(f"{indent}_gmon = getattr(_gsys, 'monitoring', None)")
+    append(f"{indent}if _gmon is not None:")
+    append(f"{indent}    _ggt = getattr(_gmon, 'get_tool', None)")
+    append(f"{indent}    if _ggt is not None:")
+    append(f"{indent}        for _gti in range(6):")
+    append(f"{indent}            if _ggt(_gti) is not None:")
+    append(f"{indent}                raise {decoy}()")
+
+
+def _compile_vm_code(vm_src, uid):
+    """Compile the generated interpreter body and return _vm's code object."""
+    module_code = compile(vm_src, '<maskpy-vm>', 'exec')
+    for const in module_code.co_consts:
+        if isinstance(const, types.CodeType) and const.co_name == f'_vm{uid}':
+            return const
+    raise RuntimeError('generated interpreter code object not found')
+
+
+def _code_serializer_src(uid, builtins_name):
+    """Emit a stable serializer for a code object and its constant table.
+
+    Interpreter bytecode alone does not pin constants such as the dispatch
+    plan, so the chain covers code, constants, names, locals, free/cell vars
+    and the exception table. Line-number/name metadata is intentionally
+    excluded: it differs between standalone build compilation and the final
+    module but does not affect execution.
+    """
+    return '\n'.join([
+        f"def _cser{uid}(_c):",
+        f"    {_aliases(builtins_name)}",
+        "    _parts = []",
+        "    def _add(_x):",
+        "        _parts.append(len(_x).to_bytes(4, 'little'))",
+        "        _parts.append(_x)",
+        "    _add(_c.co_code)",
+        "    _add(repr((_c.co_argcount, _c.co_posonlyargcount, _c.co_kwonlyargcount,"
+        " _c.co_nlocals, _c.co_stacksize)).encode())",
+        "    _add(repr(_c.co_names).encode())",
+        "    _add(repr(_c.co_varnames).encode())",
+        "    _add(repr(_c.co_freevars).encode())",
+        "    _add(repr(_c.co_cellvars).encode())",
+        "    _add(getattr(_c, 'co_exceptiontable', b''))",
+        "    for _k in _c.co_consts:",
+        "        if hasattr(_k, 'co_code'):",
+        f"            _add(_cser{uid}(_k))",
+        "        else:",
+        "            _add(repr(_k).encode())",
+        "    return b''.join(_parts)",
+    ])
+
+
+def _generate_multi_interp(vm_data, opcode_defs, mac_key, chain_key, constants, names,
                             num_locals, num_args, dispatch_order,
                             n_shared_stacks, builtins_name):
+    from vm_crypto import chain_tag
     uid = random.randint(100000000, 999999999)
     n_vms = len(vm_data)
+    decoy = random.choice(['MemoryError', 'RecursionError', 'RuntimeError', 'OSError'])
+    serializer_src = _code_serializer_src(uid, builtins_name)
 
     v = {k: f'_{k}{random.randint(10, 99)}' for k in [
         'a', 'b', 'val', 'tmp', 'bi', 'v0', 'v1', 'k', 'delta', 's',
@@ -505,33 +600,18 @@ def _generate_multi_interp(vm_data, opcode_defs, siphash_key, constants, names,
     _a(f"        {v['v0']} = ({v['v0']} - (((({v['v1']} << 4) ^ ({v['v1']} >> 5)) + {v['v1']}) ^ ({v['s']} + {v['k']}[{v['s']} & 3]))) & 0xFFFFFFFF")
     _a(f"    return {v['v0']}, {v['v1']}")
 
-    # siphash-2-4
-    sv = f'_sv{random.randint(10,99)}'
-    _a(f"def _sh{uid}({v['k']}, {v['code']}):")
-    _a(f"    {_aliases(builtins_name)}")
-    _a(f"    {sv} = [int.from_bytes({v['k']}[:8], 'little') ^ 0x736f6d6570736575, int.from_bytes({v['k']}[8:], 'little') ^ 0x646f72616e646f6d, int.from_bytes({v['k']}[:8], 'little') ^ 0x6c7967656e657261, int.from_bytes({v['k']}[8:], 'little') ^ 0x7465646279746573]")
-    _a(f"    def _sr():")
-    _a(f"        {sv}[0] = ({sv}[0] + {sv}[1]) & 0xFFFFFFFFFFFFFFFF; {sv}[1] = (({sv}[1] << 13) | ({sv}[1] >> 51)) & 0xFFFFFFFFFFFFFFFF ^ {sv}[0]; {sv}[0] = (({sv}[0] << 32) | ({sv}[0] >> 32)) & 0xFFFFFFFFFFFFFFFF")
-    _a(f"        {sv}[2] = ({sv}[2] + {sv}[3]) & 0xFFFFFFFFFFFFFFFF; {sv}[3] = (({sv}[3] << 16) | ({sv}[3] >> 48)) & 0xFFFFFFFFFFFFFFFF ^ {sv}[2]")
-    _a(f"        {sv}[0] = ({sv}[0] + {sv}[3]) & 0xFFFFFFFFFFFFFFFF; {sv}[3] = (({sv}[3] << 21) | ({sv}[3] >> 43)) & 0xFFFFFFFFFFFFFFFF ^ {sv}[0]")
-    _a(f"        {sv}[2] = ({sv}[2] + {sv}[1]) & 0xFFFFFFFFFFFFFFFF; {sv}[1] = (({sv}[1] << 17) | ({sv}[1] >> 47)) & 0xFFFFFFFFFFFFFFFF ^ {sv}[2]; {sv}[2] = (({sv}[2] << 32) | ({sv}[2] >> 32)) & 0xFFFFFFFFFFFFFFFF")
-    _a(f"    for {v['bi']} in range(0, len({v['code']}) - 7, 8):")
-    _a(f"        {v['tmp']} = int.from_bytes({v['code']}[{v['bi']}:{v['bi']}+8], 'little'); {sv}[3] ^= {v['tmp']}; _sr(); _sr(); {sv}[0] ^= {v['tmp']}")
-    _a(f"    {v['tmp']} = 0")
-    _a(f"    for {v['bi']} in range(len({v['code']}) & ~7, len({v['code']})): {v['tmp']} |= {v['code']}[{v['bi']}] << (8 * ({v['bi']} & 7))")
-    _a(f"    {v['tmp']} |= (len({v['code']}) & 0xFF) << 56; {sv}[3] ^= {v['tmp']}; _sr(); _sr(); {sv}[0] ^= {v['tmp']}; {sv}[2] ^= 0xFF; _sr(); _sr(); _sr(); _sr()")
-    _a(f"    return ({sv}[0] ^ {sv}[1] ^ {sv}[2] ^ {sv}[3]) & 0xFFFFFFFFFFFFFFFF")
-
     # vm entry
     cache_var = f'_vcf{uid}'
     unb_global = f'_ub{uid}'
     _a(f"{unb_global} = {builtins_name}['object']()")
 
+    # stable code-object serializer (shared by build-time tag and runtime check)
+    lines.extend(serializer_src.splitlines())
+
     # one-time setup: decrypt bytecode, build opcode/handler tables
     _a(f"def _init{uid}():")
     _a(f"    {_aliases(builtins_name)}")
-    _a(f"    if getattr({builtins_name}['__import__']('sys'), 'gettrace')() or getattr({builtins_name}['__import__']('sys'), 'getprofile')():")
-    _a(f"        raise {random.choice(['MemoryError', 'RecursionError', 'RuntimeError', 'OSError'])}()")
+    _emit_trace_guard(_a, builtins_name, decoy, '    ')
     init_lines = []
     _i = init_lines.append
 
@@ -550,9 +630,15 @@ def _generate_multi_interp(vm_data, opcode_defs, siphash_key, constants, names,
         block.append(f"        {v['v0']},{v['v1']} = _xd{uid}({v['v0']},{v['v1']},_ek{i})")
         block.append(f"        _c{i}.extend([({v['v0']}>>24)&0xFF,({v['v0']}>>16)&0xFF,({v['v0']}>>8)&0xFF,{v['v0']}&0xFF,({v['v1']}>>24)&0xFF,({v['v1']}>>16)&0xFF,({v['v1']}>>8)&0xFF,{v['v1']}&0xFF])")
         block.append(f"    _c{i} = _c{i}[:{vd['code_len']}]")
-        block.append(f"    _iv{i} = _sh{uid}({siphash_key!r}, bytes(_c{i}))")
-        block.append(f"    if _iv{i} != {vd['integrity']}: raise MemoryError()")
-        block.append(f"    _cs{i} = [w ^ _iv{i} for w in {vd['chain_seed']!r}]")
+        block.append(f"    _cz{i} = bytearray(_c{i})")
+        block.append(f"    for _mp in {list(vd['morph_sites'])!r}:")
+        block.append(f"        if len(_mp) != 2 or _mp[0] < 0 or _mp[1] < 0 or _mp[0] >= len(_cz{i}) or _mp[1] >= len(_cz{i}): raise {decoy}()")
+        block.append(f"        _cz{i}[_mp[0]] = 0")
+        block.append(f"        _cz{i}[_mp[1]] = 0")
+        block.append(f"    _iv{i} = {builtins_name}['__import__']('hmac').new({mac_key!r}, bytes([{i}]) + bytes(_cz{i}), {builtins_name}['__import__']('hashlib').sha256).digest()")
+        block.append(f"    if not {builtins_name}['__import__']('hmac').compare_digest(_iv{i}, {bytes(vd['integrity'])!r}): raise {decoy}()")
+        block.append(f"    _mb{i} = ((_iv{i}[0] % 255) + 1)")
+        block.append(f"    _cs{i} = [w ^ int.from_bytes(_iv{i}[:8], 'little') for w in {vd['chain_seed']!r}]")
         block.append(f"    for {v['bi']} in range(len(_c{i})): _c{i}[{v['bi']}] ^= _xn{uid}(_cs{i}) & 0xFF")
         init_blocks.append((True, block))
 
@@ -577,89 +663,82 @@ def _generate_multi_interp(vm_data, opcode_defs, siphash_key, constants, names,
     for _, block in init_blocks:
         init_lines.extend(block)
 
-    # dynamic preamble: withheld ops
+    # per-VM withheld handlers and deterministic handler metadata
     vm_withheld = []
     vm_static_ops = []
+    handler_sources = []
+    handler_metas = []
+    handler_keys = []
+    handler_encrypted = []
     for i in range(n_vms):
         withheld = _select_withheld_ops(opcode_defs, vm_data[i].get('used_ops', set()))
         vm_withheld.append(withheld)
         vm_static_ops.append({k: val for k, val in opcode_defs.items() if k not in withheld})
+        handler_code = ""
+        handler_map = {}
+        for idx, op_name in enumerate(sorted(withheld)):
+            fname = f'_hf{i}_{idx}'
+            hcode = _make_dynamic_handler(op_name, fname)
+            if hcode is None:
+                continue
+            handler_code += hcode + '\n'
+            handler_map[op_name] = (fname, opcode_defs[op_name])
+        if handler_code:
+            key = bytes(random.randint(1, 255) for _ in range(16))
+            encrypted = [b ^ key[j % len(key)] for j, b in enumerate(handler_code.encode())]
+        else:
+            key = b''
+            encrypted = []
+        handler_sources.append(handler_code.encode())
+        handler_metas.append([(oval, fname) for fname, oval in handler_map.values()])
+        handler_keys.append(key)
+        handler_encrypted.append(encrypted)
 
     for i in range(n_vms):
         _i(f"    _ot{i} = {list(vm_data[i]['opcode_table'])}")
-        ot_hash = hashlib.sha256(bytes(vm_data[i]['opcode_table'])).hexdigest()
-        _i(f"    if {builtins_name}['__import__']('hashlib').sha256(bytes(_ot{i})).hexdigest() != {ot_hash!r}: raise MemoryError()")
-
-        if vm_withheld[i]:
-            handler_code = ""
-            handler_map = {}
-            for idx, op_name in enumerate(sorted(vm_withheld[i])):
-                fname = f'_hf{i}_{idx}'
-                hcode = _make_dynamic_handler(op_name, fname)
-                if hcode is None:
-                    continue
-                handler_code += hcode + '\n'
-                handler_map[op_name] = (fname, opcode_defs[op_name])
-            if handler_code:
-                key = bytes(random.randint(1, 255) for _ in range(16))
-                encrypted = [b ^ key[i % len(key)] for i, b in enumerate(handler_code.encode())]
-                ns_var = f'_ns{i}'
-                dec_var = f'_hd{i}'
-                digest = hashlib.sha256(handler_code.encode()).hexdigest()
-                _i(f"    {ns_var} = {{}}")
-                _i(f"    {ns_var}['__builtins__'] = {builtins_name}")
-                _i(f"    {dec_var} = bytes(b ^ {key!r}[i % {len(key)}] for i, b in enumerate({encrypted}))")
-                _i(f"    if {builtins_name}['__import__']('hashlib').sha256({dec_var}).hexdigest() != {digest!r}: raise MemoryError()")
-                _i(f"    exec({dec_var}.decode(),{ns_var})")
-                dh_entries = ', '.join(f"{oval}: {ns_var}['{fname}']"
-                                       for fname, oval in handler_map.values())
-                _i(f"    _dh{i} = {{{dh_entries}}}")
-            else:
-                _i(f"    _dh{i} = {{}}")
+        _i(f"    _hm{i} = {handler_metas[i]!r}")
+        if handler_sources[i]:
+            _i(f"    _ns{i} = {{}}")
+            _i(f"    _ns{i}['__builtins__'] = {builtins_name}")
+            key = handler_keys[i]
+            _i(f"    _hs{i} = bytes(b ^ {key!r}[j % {len(key)}] for j, b in enumerate({handler_encrypted[i]}))")
         else:
-            _i(f"    _dh{i} = {{}}")
+            _i(f"    _hs{i} = b''")
 
-    cs_list = ', '.join(f'bytes(_c{j})' for j in range(n_vms))
-    ots_list = ', '.join(f'_ot{j}' for j in range(n_vms))
-    dhs_list = ', '.join(f'_dh{j}' for j in range(n_vms))
     _i(f"    {v['consts']} = {_consts_repr(constants)}")
     _i(f"    {v['names']} = {names!r}")
-    consts_hash = hashlib.sha256(repr(constants).encode()).hexdigest()
-    names_hash = hashlib.sha256(repr(names).encode()).hexdigest()
-    _i(f"    if {builtins_name}['__import__']('hashlib').sha256({builtins_name}['repr']({v['consts']}).encode()).hexdigest() != {consts_hash!r}: raise MemoryError()")
-    _i(f"    if {builtins_name}['__import__']('hashlib').sha256({builtins_name}['repr']({v['names']}).encode()).hexdigest() != {names_hash!r}: raise MemoryError()")
-    _i(f"    return ([{cs_list}], [{ots_list}], [{dhs_list}], {v['consts']}, {v['names']})")
-    lines.extend(init_lines)
 
-    _a(f"{cache_var} = [None]")
-    _a(f"def _vm{uid}(*{v['a']}):")
-    _a(f"    {_aliases(builtins_name)}")
-    _a(f"    if getattr({builtins_name}['__import__']('sys'), 'gettrace')() or getattr({builtins_name}['__import__']('sys'), 'getprofile')():")
-    _a(f"        raise {random.choice(['MemoryError', 'RecursionError', 'RuntimeError', 'OSError'])}()")
-    _a(f"    {v['sent']} = object()")
-    _a(f"    {v['unb']} = {unb_global}")
-    _a(f"    if {cache_var}[0] is None: {cache_var}[0] = _init{uid}()")
-    _a(f"    _cb, _ots, _dhs, {v['consts']}, {v['names']} = {cache_var}[0]")
+    # interpreter body (generated separately so its co_code can be chained)
+    vm_lines = []
+    _v = vm_lines.append
+    _v(f"{cache_var} = [None]")
+    _v(f"def _vm{uid}(*{v['a']}):")
+    _v(f"    {_aliases(builtins_name)}")
+    _emit_trace_guard(_v, builtins_name, decoy, '    ')
+    _v(f"    {v['sent']} = object()")
+    _v(f"    {v['unb']} = {unb_global}")
+    _v(f"    if {cache_var}[0] is None: {cache_var}[0] = _init{uid}()")
+    _v(f"    _cb, _ots, _dhs, {v['consts']}, {v['names']}, _mbs = {cache_var}[0]")
     for i in range(n_vms):
-        _a(f"    _c{i} = bytearray(_cb[{i}]); _ot{i} = _ots[{i}]; _dh{i} = _dhs[{i}]")
+        _v(f"    _c{i} = bytearray(_cb[{i}]); _ot{i} = _ots[{i}]; _dh{i} = _dhs[{i}]; _mb{i} = _mbs[{i}]")
 
-    _a(f"    {v['shared']} = [[] for _ in range({n_shared_stacks})]")
-    _a(f"    {v['loc']} = list({v['a']}[:{num_args}]) + [{v['unb']}] * {num_locals - num_args}")
-    _a(f"    {v['gl']} = {builtins_name}['globals']()")
-    _a(f"    {v['bi']} = {builtins_name}")
+    _v(f"    {v['shared']} = [[] for _ in range({n_shared_stacks})]")
+    _v(f"    {v['loc']} = list({v['a']}[:{num_args}]) + [{v['unb']}] * {num_locals - num_args}")
+    _v(f"    {v['gl']} = {builtins_name}['globals']()")
+    _v(f"    {v['bi']} = {builtins_name}")
 
     for i in range(n_vms):
-        _a(f"    _stk{i} = []")
-        _a(f"    _pc{i} = 0")
-        _a(f"    _regs{i} = [None] * 8")
-        _a(f"    _eh{i} = []")
+        _v(f"    _stk{i} = []")
+        _v(f"    _pc{i} = 0")
+        _v(f"    _regs{i} = [None] * 8")
+        _v(f"    _eh{i} = []")
 
     # dispatch bookkeeping
-    _a(f"    _segs = {dispatch_order!r}")
+    _v(f"    _segs = {dispatch_order!r}")
     seg_idx_var = f'_si{random.randint(10, 99)}'
-    _a(f"    {seg_idx_var} = 0")
+    _v(f"    {seg_idx_var} = 0")
 
-    _a(f"    for {v['seg_vm']}, {v['seg_n']} in _segs:")
+    _v(f"    for {v['seg_vm']}, {v['seg_n']} in _segs:")
 
     # polymorphic dispatch (array/dict rebuild their tables every instruction)
     dispatch_styles = [random.choice(['elif', 'tree']) for _ in range(n_vms)]
@@ -667,45 +746,100 @@ def _generate_multi_interp(vm_data, opcode_defs, siphash_key, constants, names,
     for i in range(n_vms):
         ic = f'_ic{i}'
         kw = 'if' if i == 0 else 'elif'
-        _a(f"        {kw} {v['seg_vm']} == {i}:")
-        _a(f"            {ic} = 0")
-        _a(f"            while _pc{i} < len(_c{i}):")
-        _a(f"              try:")
-        _a(f"                {ic} += 1")
-        _a(f"                {v['op']} = _ot{i}[_c{i}[_pc{i}] & 0xFF]")
+        _v(f"        {kw} {v['seg_vm']} == {i}:")
+        _v(f"            {ic} = 0")
+        _v(f"            while _pc{i} < len(_c{i}):")
+        _v(f"              try:")
+        _v(f"                {ic} += 1")
+        _v(f"                {v['op']} = _ot{i}[_c{i}[_pc{i}] & 0xFF]")
 
         if vm_withheld[i]:
-            _a(f"                if {v['op']} in _dh{i}:")
-            _a(f"                    _pc{i} = _dh{i}[{v['op']}](_stk{i}, {v['loc']}, {v['consts']}, {v['names']}, {v['gl']}, _c{i}, _pc{i}, _regs{i}, {v['shared']}, {v['bi']}, {v['unb']})")
-            _a(f"                    continue")
+            _v(f"                if {v['op']} in _dh{i}:")
+            _v(f"                    _pc{i} = _dh{i}[{v['op']}](_stk{i}, {v['loc']}, {v['consts']}, {v['names']}, {v['gl']}, _c{i}, _pc{i}, _regs{i}, {v['shared']}, {v['bi']}, {v['unb']})")
+            _v(f"                    continue")
 
-        args = (lines, v, f'_c{i}', f'_stk{i}', f'_pc{i}', f'_regs{i}',
+        args = (vm_lines, v, f'_c{i}', f'_stk{i}', f'_pc{i}', f'_regs{i}',
                 v['loc'], v['consts'], v['names'], v['gl'],
                 v['shared'], vm_static_ops[i], uid)
         style = dispatch_styles[i]
+        morph_bind = f'_mb{i}'
         if style == 'dict':
-            _emit_dict_dispatch(*args, i)
+            _emit_dict_dispatch(*args, i, morph_bind=morph_bind)
         elif style == 'array':
-            _emit_array_dispatch(*args, i)
+            _emit_array_dispatch(*args, i, morph_bind=morph_bind)
         elif style == 'tree':
-            _emit_tree_dispatch(*args, i)
+            _emit_tree_dispatch(*args, i, morph_bind=morph_bind)
         else:
-            _emit_handlers(*args)
+            _emit_handlers(*args, morph_bind=morph_bind)
 
-        _a(f"              except Exception as _exc:")
-        _a(f"                if _eh{i}: _pc{i} = _eh{i}.pop(); _stk{i}.append(_exc)")
-        _a(f"                else: raise")
+        _v(f"              except Exception as _exc:")
+        _v(f"                if _eh{i}: _pc{i} = _eh{i}.pop(); _stk{i}.append(_exc)")
+        _v(f"                else: raise")
 
-    _a(f"        if len({v['loc']}) != {num_locals}: return None")
-    _a(f"        {seg_idx_var} += 1")
+    _v(f"        if len({v['loc']}) != {num_locals}: return None")
+    _v(f"        {seg_idx_var} += 1")
 
-    _a(f"    if {seg_idx_var} != len(_segs): return None")
-    _a(f"    return _stk0[-1] if _stk0 else None")
+    _v(f"    if {seg_idx_var} != len(_segs): return None")
+    _v(f"    return _stk0[-1] if _stk0 else None")
+
+    # build-time chain tag over everything _init will re-measure
+    vm_code = _compile_vm_code('\n'.join(vm_lines), uid)
+    serializer_ns = {}
+    if builtins_name.isidentifier():
+        serializer_ns[builtins_name] = __import__('builtins').__dict__
+    exec(serializer_src, serializer_ns)
+    vm_serialized = serializer_ns[f'_cser{uid}'](vm_code)
+    entries = []
+    for i in range(n_vms):
+        entries.append({
+            'integrity': vm_data[i]['integrity'],
+            'bytecode': vm_data[i]['plain_bytecode'],
+            'opcode_table': vm_data[i]['opcode_table'],
+            'handler': handler_sources[i],
+            'handler_meta': repr(handler_metas[i]).encode(),
+            'morph_key': vm_data[i]['mask_key'],
+        })
+    tag = chain_tag(chain_key, entries, repr(constants).encode(),
+                    repr(names).encode(), vm_serialized)
+
+    _i(f"    _h = {builtins_name}['__import__']('hmac').new({chain_key!r}, b'MASKPY-CHAIN-v1', {builtins_name}['__import__']('hashlib').sha256)")
+    for i in range(n_vms):
+        _i(f"    _h.update(len(_iv{i}).to_bytes(4, 'little')); _h.update(_iv{i})")
+        _i(f"    _h.update(len(_c{i}).to_bytes(4, 'little')); _h.update(bytes(_c{i}))")
+        _i(f"    _h.update(len(_ot{i}).to_bytes(4, 'little')); _h.update(bytes(_ot{i}))")
+        _i(f"    _h.update(len(_hs{i}).to_bytes(4, 'little')); _h.update(_hs{i})")
+        _i(f"    _hmr{i} = {builtins_name}['repr'](_hm{i}).encode()")
+        _i(f"    _h.update(len(_hmr{i}).to_bytes(4, 'little')); _h.update(_hmr{i})")
+        _i(f"    _h.update(bytes([_mb{i}]))")
+    for key in (v['consts'], v['names']):
+        _i(f"    _tr = {builtins_name}['repr']({key}).encode()")
+        _i(f"    _h.update(len(_tr).to_bytes(4, 'little')); _h.update(_tr)")
+    _i(f"    _vc = _cser{uid}(_vm{uid}.__code__)")
+    _i(f"    _h.update(len(_vc).to_bytes(4, 'little')); _h.update(_vc)")
+    _i(f"    if not {builtins_name}['__import__']('hmac').compare_digest(_h.digest(), {tag!r}): raise {decoy}()")
+
+    for i in range(n_vms):
+        if handler_sources[i]:
+            _i(f"    exec(_hs{i}.decode(), _ns{i})")
+            dh_entries = ', '.join(f"{oval}: _ns{i}['{fname}']"
+                                   for oval, fname in handler_metas[i])
+            _i(f"    _dh{i} = {{{dh_entries}}}")
+        else:
+            _i(f"    _dh{i} = {{}}")
+
+    cs_list = ', '.join(f'bytes(_c{j})' for j in range(n_vms))
+    ots_list = ', '.join(f'_ot{j}' for j in range(n_vms))
+    dhs_list = ', '.join(f'_dh{j}' for j in range(n_vms))
+    mbs_list = ', '.join(f'_mb{j}' for j in range(n_vms))
+    _i(f"    return ([{cs_list}], [{ots_list}], [{dhs_list}], {v['consts']}, {v['names']}, [{mbs_list}])")
+
+    lines.extend(init_lines)
+    lines.extend(vm_lines)
 
     return '\n'.join(lines), f'_vm{uid}'
 
 
-def _emit_array_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid, vm_idx):
+def _emit_array_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid, vm_idx, morph_bind=None):
     """Array-indexed dispatch variant."""
     _a = lines.append
     arr = f'_ha{vm_idx}{random.randint(10,99)}'
@@ -722,11 +856,11 @@ def _emit_array_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, 
         kw = 'if' if first else 'elif'
         first = False
         _a(f"                {kw} {hi} == {handler_idx}:")
-        _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid)
+        _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, morph_bind=morph_bind)
     _a(f"                else: {pc} += 1")
 
 
-def _emit_tree_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid, vm_idx):
+def _emit_tree_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid, vm_idx, morph_bind=None):
     """Binary search tree dispatch variant."""
     _a = lines.append
     sorted_ops = sorted(op_defs.items(), key=lambda x: x[1])
@@ -739,7 +873,7 @@ def _emit_tree_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, s
         if len(ops) == 1:
             op_name, op_val = ops[0]
             _a(f"{indent}if {v['op']} == {op_val}:")
-            _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent=hi)
+            _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent=hi, morph_bind=morph_bind)
             _a(f"{indent}else: {pc} += 1")
             return
         mid = len(ops) // 2
@@ -750,7 +884,7 @@ def _emit_tree_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, s
         if len(left) == 1:
             op_name, op_val = left[0]
             _a(f"{hi}if {v['op']} == {op_val}:")
-            _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent=hi + '    ')
+            _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent=hi + '    ', morph_bind=morph_bind)
             _a(f"{hi}else: {pc} += 1")
         elif left:
             emit_tree(left, hi)
@@ -762,7 +896,7 @@ def _emit_tree_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, s
         if len(right) == 1:
             op_name, op_val = right[0]
             _a(f"{hi}if {v['op']} == {op_val}:")
-            _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent=hi + '    ')
+            _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent=hi + '    ', morph_bind=morph_bind)
             _a(f"{hi}else: {pc} += 1")
         else:
             emit_tree(right, hi)
@@ -770,7 +904,7 @@ def _emit_tree_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, s
     emit_tree(sorted_ops, '                ')
 
 
-def _emit_dict_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid, vm_idx):
+def _emit_dict_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid, vm_idx, morph_bind=None):
     """Dict-based dispatch variant."""
     _a = lines.append
     #
@@ -790,13 +924,14 @@ def _emit_dict_dispatch(lines, v, code, stk, pc, regs, loc, consts, names, gl, s
         first = False
         _a(f"                {kw} {hi} == {handler_idx}:")
         # emit the same handler body — reuse _gen_single_handler
-        _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid)
+        _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, morph_bind=morph_bind)
     _a(f"                else: {pc} += 1")
 
 
-def _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent='                    '):
+def _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, names, gl, shared, uid, indent='                    ', morph_bind=None):
     _a = lines.append
     I = indent  # shorthand
+    morph_xor = f" ^ {morph_bind}" if morph_bind else ""
 
     def u8():
         return f"{code}[{pc}+1]"
@@ -945,13 +1080,14 @@ def _gen_single_handler(lines, v, op_name, code, stk, pc, regs, loc, consts, nam
     elif op_name == 'RERAISE':
         _a(f"{I}raise {stk}.pop()")
     elif op_name == 'MORPH':
-        _a(f"{I}{v['tmp']} = {code}[{pc}+1] | ({code}[{pc}+2] << 8); {code}[{v['tmp']}] ^= {code}[{pc}+3]; {pc} += 4")
+        _a(f"{I}{v['tmp']} = {code}[{pc}+1] | ({code}[{pc}+2] << 8); {code}[{v['tmp']}] ^= {code}[{pc}+3]{morph_xor}; {pc} += 4")
     else:
         _a(f"{I}{pc} += 1")
 
 
-def _emit_handlers(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid):
+def _emit_handlers(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared, op_defs, uid, morph_bind=None):
     _a = lines.append
+    morph_xor = f" ^ {morph_bind}" if morph_bind else ""
 
     def u8():
         return f"{code}[{pc}+1]"
@@ -1112,6 +1248,6 @@ def _emit_handlers(lines, v, code, stk, pc, regs, loc, consts, names, gl, shared
         elif op_name == 'RERAISE':
             _a(f"                    raise {stk}.pop()")
         elif op_name == 'MORPH':
-            _a(f"                    {v['tmp']} = {code}[{pc}+1] | ({code}[{pc}+2] << 8); {code}[{v['tmp']}] ^= {code}[{pc}+3]; {pc} += 4")
+            _a(f"                    {v['tmp']} = {code}[{pc}+1] | ({code}[{pc}+2] << 8); {code}[{v['tmp']}] ^= {code}[{pc}+3]{morph_xor}; {pc} += 4")
         else:
             _a(f"                    {pc} += 1")
