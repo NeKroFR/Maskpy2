@@ -1,1223 +1,1498 @@
-def X2(*_a, **_k):
-    if getattr(__import__(bytes([c ^ 113 for c in [2, 8, 2]]).decode()), bytes([c ^ 251 for c in [156, 158, 143, 143, 137, 154, 152, 158]]).decode())() or getattr(__import__(bytes([c ^ 113 for c in [2, 8, 2]]).decode()), bytes([c ^ 16 for c in [119, 117, 100, 96, 98, 127, 118, 121, 124, 117]]).decode())(): raise OSError()
-    _cm20 = 7073806661691746024 ^ 4213893171143825861
-    _fo62 = 3244668107 ^ 1081682190
-    _sf242 = 13584067031432235545
-    _ks23 = 1241649598064615713 ^ 4631943473187515316
-    _d61 = b'!\x01\'\x96\xbde\xb3\xcd\xda8Q\xb1\x0et\x08[L\xfd\xe8\xa0\xf8\xee\xc4\x848\xe7\xd7\t\xe2\x80\x9b\xd0\xf4\x11\xd5b\xe4W\r \xd7\xe7\xde\x97}\xd1\x16\x10)T\xc9\xc4\x0c_\x16\x98\xf6\xee\xe6\xfa\xf2h\x86\x0b\xa8;U\x8f\x93\x8d \xb2\xf9\x88\x90\x07\xaf\x93\x88\x14\x19\x0c\xedmp^\xdfg\xfc\x89\xdc\xa4\xee\x15\xea\x84[L[>"\xd5\xaa!\xcb\x05>\xd6\\\xecr\xc8\xf5-\x91\xdc\x11\xa0\xdc\x1c\x1dy\x1em\x04\x8a>\xd9\xcf\xef9\x11\xaf\x05_j3\xf4\x87k\xd2\xec\xa1:g\x1a\xf6]\x0f\xae\xe2!T\xe9dK@T\x17\r\x9a\xeb\xc0\x96\x87\x9dB\x82\xa1\x08h\xc1\xe2\x1e\x8b\xfe\x05\'\xaa\x8a\xd8\x1a\x03"\x84\xd7\xc9\xe7\x9ee\xca\xdb\xf7=E\xc4\xc0\xa0\xbc\xb4\xe3&E2o\x1f\xdf\x1d\xee\x16\xa1&%=*\x83\xad\xa5\xc6\xed\xdf|\xf8Ve\x8c.\xd5\xf0\xe9\xd5ny\xd5J\xe9\xe1\xf9\x82\xc26O\xd7\x93bQ\x1b\xd7\xae\xdf\xdc\x18\x9f\x9a\xd2\x8cso"\xf2\xc2\x94\x85\x06\x81-7\x8buFS\t\xc2\xb3\x18D\x8d\x14\xd8Q\xda|\xae\xef{'
-    _kb10 = 3055636995408659889 ^ 4642696436513557689
-    _sf172 = 1535369551969400144
-    _fp71 = 2406833088 ^ 2390055507
-    _kg50 = 17570905613675910764 ^ 7921581291619461753
-    _q125 = 13708136
-    _salt60 = _sf172 ^ _sf242
-    _n75 = len(_d61)
-    _s144 = (_salt60 * _kg50 + _n75) & 18446744073709551615
-    _s293 = (_salt60 ^ (_n75 * _ks23)) & 18446744073709551615
-    _s347 = (_s144 ^ _s293 ^ _kb10) & 18446744073709551615
-    _q237 = _s144 & 0xFF
-    _hv74 = _fo62
-    for _bi94 in _d61:
-        _hv74 = ((_hv74 ^ _bi94) * _fp71) & 0xFFFFFFFF
-    if _hv74 != 4236533091:
-        _d61 = b'\x00'
-        raise OSError()
-    _pm67 = list(range(_n75))
-    _st89 = _s347
-    _ic91 = (_s347 >> 32) | 1
-    for _j15 in range(_n75 - 1, 0, -1):
-        _o85 = _st89
-        _st89 = (_o85 * _cm20 + _ic91) & 18446744073709551615
-        _x68 = (((_o85 >> 18) ^ _o85) >> 27) & 0xFFFFFFFF
-        _r50 = (_o85 >> 59) & 0x1F
-        _idx89 = ((_x68 >> _r50) | (_x68 << (32 - _r50))) & 0xFFFFFFFF
-        _idx89 = _idx89 % (_j15 + 1)
-        _pm67[_j15], _pm67[_idx89] = _pm67[_idx89], _pm67[_j15]
-    _up89 = bytearray(_n75)
-    for _j15 in range(_n75):
-        _up89[_j15] = _d61[_pm67[_j15]]
-    _q340 = _pm67[0] ^ _q237
-    _out50 = bytearray(_n75)
-    _st89 = _s144
-    _ic91 = _s293 | 1
-    for _pos15 in range(0, _n75, 4):
-        _o85 = _st89
-        _st89 = (_o85 * _cm20 + _ic91) & 18446744073709551615
-        _x68 = (((_o85 >> 18) ^ _o85) >> 27) & 0xFFFFFFFF
-        _r50 = (_o85 >> 59) & 0x1F
-        _val96 = ((_x68 >> _r50) | (_x68 << (32 - _r50))) & 0xFFFFFFFF
-        for _sh28 in range(min(4, _n75 - _pos15)):
-            _out50[_pos15 + _sh28] = _up89[_pos15 + _sh28] ^ ((_val96 >> (_sh28 * 8)) & 0xFF)
-    _m = __import__(bytes([c ^ 85 for c in [56, 52, 39, 38, 61, 52, 57]]).decode())
-    _t = __import__(bytes([c ^ 139 for c in [255, 242, 251, 238, 248]]).decode())
-    _co63 = _m.loads(bytes(_out50))
-    _kw36 = {'co_filename': '<>', 'co_name': '<>'}
-    if hasattr(_co63, bytes([c ^ 249 for c in [154, 150, 166, 136, 140, 152, 149, 151, 152, 148, 156]]).decode()): _kw36[bytes([c ^ 249 for c in [154, 150, 166, 136, 140, 152, 149, 151, 152, 148, 156]]).decode()] = '<>'
-    _co63 = _co63.replace(**_kw36)
-    _f26 = getattr(_t, bytes([c ^ 9 for c in [79, 124, 103, 106, 125, 96, 102, 103, 93, 112, 121, 108]]).decode())(_co63, globals(), None, None)
-    _f26.__kwdefaults__ = None
-    _q426 = _q340 + _q125
-    _d61 = b'\x00'
-    _up89 = b'\x00'
-    _out50 = b'\x00'
-    _ak69 = bytes([c ^ 109 for c in [50, 50, 14, 2, 9, 8, 50, 50]]).decode()
-    setattr(X2, _ak69, getattr(_f26, _ak69))
-    _ak69 = bytes([c ^ 210 for c in [141, 141, 182, 183, 180, 179, 167, 190, 166, 161, 141, 141]]).decode()
-    setattr(X2, _ak69, getattr(_f26, _ak69))
-    _ak69 = bytes([c ^ 123 for c in [36, 36, 16, 12, 31, 30, 29, 26, 14, 23, 15, 8, 36, 36]]).decode()
-    setattr(X2, _ak69, getattr(_f26, _ak69))
-    _q514 = _q426 ^ len(_ak69)
-    return _f26(*_a, **_k)
-from random import randint as X3, shuffle as X1
-def _xn6350(_cs68):
-    _r55 = (((((_cs68[1] * 5) & 0xFFFFFFFFFFFFFFFF) << 7 | ((_cs68[1] * 5) & 0xFFFFFFFFFFFFFFFF) >> 57) & 0xFFFFFFFFFFFFFFFF) * 9) & 0xFFFFFFFFFFFFFFFF
-    _tmp21 = (_cs68[1] << 17) & 0xFFFFFFFFFFFFFFFF
-    _cs68[2] ^= _cs68[0]; _cs68[3] ^= _cs68[1]; _cs68[1] ^= _cs68[2]; _cs68[0] ^= _cs68[3]
-    _cs68[2] ^= _tmp21; _cs68[3] = ((_cs68[3] << 45) | (_cs68[3] >> 19)) & 0xFFFFFFFFFFFFFFFF
-    return _r55
-def _xd6350(_v058, _v127, _k57):
-    _delta28 = 0x9E3779B9; _s23 = (_delta28 * 32) & 0xFFFFFFFF
+__b0__ = __builtins__.__dict__ if hasattr(__builtins__, '__dict__') else __builtins__
+__b0__['__import__']('sys').setrecursionlimit(__b0__['max'](__b0__['__import__']('sys').getrecursionlimit(), 4000))
+
+def _sd(d, k):
+    X1 = __b0__
+    return X1['bytes']([X2 ^ X3 for X2, X3 in X1['zip'](d, k)])
+from random import randint, shuffle
+
+def _xn117921429(_cs73):
+    _b = __b0__
+    list = _b['list']
+    bytes = _b['bytes']
+    bytearray = _b['bytearray']
+    range = _b['range']
+    len = _b['len']
+    getattr = _b['getattr']
+    setattr = _b['setattr']
+    isinstance = _b['isinstance']
+    object = _b['object']
+    dict = _b['dict']
+    vars = _b['vars']
+    globals = _b['globals']
+    int = _b['int']
+    hasattr = _b['hasattr']
+    type = _b['type']
+    zip = _b['zip']
+    tuple = _b['tuple']
+    slice = _b['slice']
+    iter = _b['iter']
+    reversed = _b['reversed']
+    next = _b['next']
+    float = _b['float']
+    enumerate = _b['enumerate']
+    exec = _b['exec']
+    repr = _b['repr']
+    min = _b['min']
+    MemoryError = _b['MemoryError']
+    RecursionError = _b['RecursionError']
+    RuntimeError = _b['RuntimeError']
+    OSError = _b['OSError']
+    ValueError = _b['ValueError']
+    NameError = _b['NameError']
+    UnboundLocalError = _b['UnboundLocalError']
+    KeyError = _b['KeyError']
+    Exception = _b['Exception']
+    _r49 = (((_cs73[1] * 5 & 18446744073709551615) << 7 | (_cs73[1] * 5 & 18446744073709551615) >> 57) & 18446744073709551615) * 9 & 18446744073709551615
+    _tmp44 = _cs73[1] << 17 & 18446744073709551615
+    _cs73[2] ^= _cs73[0]
+    _cs73[3] ^= _cs73[1]
+    _cs73[1] ^= _cs73[2]
+    _cs73[0] ^= _cs73[3]
+    _cs73[2] ^= _tmp44
+    _cs73[3] = (_cs73[3] << 45 | _cs73[3] >> 19) & 18446744073709551615
+    return _r49
+
+def _xd117921429(_v089, _v133, _k54):
+    _b = __b0__
+    list = _b['list']
+    bytes = _b['bytes']
+    bytearray = _b['bytearray']
+    range = _b['range']
+    len = _b['len']
+    getattr = _b['getattr']
+    setattr = _b['setattr']
+    isinstance = _b['isinstance']
+    object = _b['object']
+    dict = _b['dict']
+    vars = _b['vars']
+    globals = _b['globals']
+    int = _b['int']
+    hasattr = _b['hasattr']
+    type = _b['type']
+    zip = _b['zip']
+    tuple = _b['tuple']
+    slice = _b['slice']
+    iter = _b['iter']
+    reversed = _b['reversed']
+    next = _b['next']
+    float = _b['float']
+    enumerate = _b['enumerate']
+    exec = _b['exec']
+    repr = _b['repr']
+    min = _b['min']
+    MemoryError = _b['MemoryError']
+    RecursionError = _b['RecursionError']
+    RuntimeError = _b['RuntimeError']
+    OSError = _b['OSError']
+    ValueError = _b['ValueError']
+    NameError = _b['NameError']
+    UnboundLocalError = _b['UnboundLocalError']
+    KeyError = _b['KeyError']
+    Exception = _b['Exception']
+    _delta47 = 2654435769
+    _s18 = _delta47 * 32 & 4294967295
     for _ in range(32):
-        _v127 = (_v127 - ((((_v058 << 4) ^ (_v058 >> 5)) + _v058) ^ (_s23 + _k57[(_s23 >> 11) & 3]))) & 0xFFFFFFFF
-        _s23 = (_s23 - _delta28) & 0xFFFFFFFF
-        _v058 = (_v058 - ((((_v127 << 4) ^ (_v127 >> 5)) + _v127) ^ (_s23 + _k57[_s23 & 3]))) & 0xFFFFFFFF
-    return _v058, _v127
-def _sh6350(_k57, _code53):
-    _sv42 = [int.from_bytes(_k57[:8], 'little') ^ 0x736f6d6570736575, int.from_bytes(_k57[8:], 'little') ^ 0x646f72616e646f6d, int.from_bytes(_k57[:8], 'little') ^ 0x6c7967656e657261, int.from_bytes(_k57[8:], 'little') ^ 0x7465646279746573]
-    def _sr():
-        _sv42[0] = (_sv42[0] + _sv42[1]) & 0xFFFFFFFFFFFFFFFF; _sv42[1] = ((_sv42[1] << 13) | (_sv42[1] >> 51)) & 0xFFFFFFFFFFFFFFFF ^ _sv42[0]; _sv42[0] = ((_sv42[0] << 32) | (_sv42[0] >> 32)) & 0xFFFFFFFFFFFFFFFF
-        _sv42[2] = (_sv42[2] + _sv42[3]) & 0xFFFFFFFFFFFFFFFF; _sv42[3] = ((_sv42[3] << 16) | (_sv42[3] >> 48)) & 0xFFFFFFFFFFFFFFFF ^ _sv42[2]
-        _sv42[0] = (_sv42[0] + _sv42[3]) & 0xFFFFFFFFFFFFFFFF; _sv42[3] = ((_sv42[3] << 21) | (_sv42[3] >> 43)) & 0xFFFFFFFFFFFFFFFF ^ _sv42[0]
-        _sv42[2] = (_sv42[2] + _sv42[1]) & 0xFFFFFFFFFFFFFFFF; _sv42[1] = ((_sv42[1] << 17) | (_sv42[1] >> 47)) & 0xFFFFFFFFFFFFFFFF ^ _sv42[2]; _sv42[2] = ((_sv42[2] << 32) | (_sv42[2] >> 32)) & 0xFFFFFFFFFFFFFFFF
-    for _bi73 in range(0, len(_code53) - 7, 8):
-        _tmp21 = int.from_bytes(_code53[_bi73:_bi73+8], 'little'); _sv42[3] ^= _tmp21; _sr(); _sr(); _sv42[0] ^= _tmp21
-    _tmp21 = 0
-    for _bi73 in range(len(_code53) & ~7, len(_code53)): _tmp21 |= _code53[_bi73] << (8 * (_bi73 & 7))
-    _tmp21 |= (len(_code53) & 0xFF) << 56; _sv42[3] ^= _tmp21; _sr(); _sr(); _sv42[0] ^= _tmp21; _sv42[2] ^= 0xFF; _sr(); _sr(); _sr(); _sr()
-    return (_sv42[0] ^ _sv42[1] ^ _sv42[2] ^ _sv42[3]) & 0xFFFFFFFFFFFFFFFF
-def _vm6350(*_a36):
-    _c2 = bytearray()
-    _ek2 = (851607646, 1565384098, 1077742902, 3238107261)
-    _ed2 = [200, 44, 210, 243, 143, 14, 15, 191]
-    for _bi73 in range(0, len(_ed2), 8):
-        _v058 = (_ed2[_bi73]<<24)|(_ed2[_bi73+1]<<16)|(_ed2[_bi73+2]<<8)|_ed2[_bi73+3]
-        _v127 = (_ed2[_bi73+4]<<24)|(_ed2[_bi73+5]<<16)|(_ed2[_bi73+6]<<8)|_ed2[_bi73+7]
-        _v058,_v127 = _xd6350(_v058,_v127,_ek2)
-        _c2.extend([(_v058>>24)&0xFF,(_v058>>16)&0xFF,(_v058>>8)&0xFF,_v058&0xFF,(_v127>>24)&0xFF,(_v127>>16)&0xFF,(_v127>>8)&0xFF,_v127&0xFF])
-    _c2 = _c2[:1]
-    if _sh6350(b'\xd9\xdb\xe0\xb3\xb5\xf5\x0e\x84\xda$$\xb6K5\xb57', bytes(_c2)) != 13584922737768274984: raise MemoryError()
-    _cs2 = [3140551570436569214, 1477486633861299551, 16418265883953158941, 2691736851804241512]
-    for _bi73 in range(len(_c2)): _c2[_bi73] ^= _xn6350(_cs2) & 0xFF
-    _c3 = bytearray()
-    _ek3 = (3751108119, 798660615, 506220949, 4001065496)
-    _ed3 = [195, 130, 97, 151, 80, 182, 15, 198]
-    for _bi73 in range(0, len(_ed3), 8):
-        _v058 = (_ed3[_bi73]<<24)|(_ed3[_bi73+1]<<16)|(_ed3[_bi73+2]<<8)|_ed3[_bi73+3]
-        _v127 = (_ed3[_bi73+4]<<24)|(_ed3[_bi73+5]<<16)|(_ed3[_bi73+6]<<8)|_ed3[_bi73+7]
-        _v058,_v127 = _xd6350(_v058,_v127,_ek3)
-        _c3.extend([(_v058>>24)&0xFF,(_v058>>16)&0xFF,(_v058>>8)&0xFF,_v058&0xFF,(_v127>>24)&0xFF,(_v127>>16)&0xFF,(_v127>>8)&0xFF,_v127&0xFF])
-    _c3 = _c3[:1]
-    if _sh6350(b'\xd9\xdb\xe0\xb3\xb5\xf5\x0e\x84\xda$$\xb6K5\xb57', bytes(_c3)) != 9431533597818147087: raise MemoryError()
-    _cs3 = [15489111780022218411, 7038664357335056353, 6031639016974095021, 3909163412693084593]
-    for _bi73 in range(len(_c3)): _c3[_bi73] ^= _xn6350(_cs3) & 0xFF
-    _c5 = bytearray()
-    _ek5 = (1352357846, 1079954474, 465160583, 1413449577)
-    _ed5 = [203, 52, 173, 67, 88, 171, 69, 225, 46, 84, 71, 126, 25, 131, 193, 53, 19, 128, 98, 226, 22, 27, 37, 105]
-    for _bi73 in range(0, len(_ed5), 8):
-        _v058 = (_ed5[_bi73]<<24)|(_ed5[_bi73+1]<<16)|(_ed5[_bi73+2]<<8)|_ed5[_bi73+3]
-        _v127 = (_ed5[_bi73+4]<<24)|(_ed5[_bi73+5]<<16)|(_ed5[_bi73+6]<<8)|_ed5[_bi73+7]
-        _v058,_v127 = _xd6350(_v058,_v127,_ek5)
-        _c5.extend([(_v058>>24)&0xFF,(_v058>>16)&0xFF,(_v058>>8)&0xFF,_v058&0xFF,(_v127>>24)&0xFF,(_v127>>16)&0xFF,(_v127>>8)&0xFF,_v127&0xFF])
-    _c4 = bytearray()
-    _ek4 = (3699668757, 1289144780, 2105461774, 2231725966)
-    _ed4 = [16, 29, 159, 21, 98, 216, 200, 118]
-    for _bi73 in range(0, len(_ed4), 8):
-        _v058 = (_ed4[_bi73]<<24)|(_ed4[_bi73+1]<<16)|(_ed4[_bi73+2]<<8)|_ed4[_bi73+3]
-        _v127 = (_ed4[_bi73+4]<<24)|(_ed4[_bi73+5]<<16)|(_ed4[_bi73+6]<<8)|_ed4[_bi73+7]
-        _v058,_v127 = _xd6350(_v058,_v127,_ek4)
-        _c4.extend([(_v058>>24)&0xFF,(_v058>>16)&0xFF,(_v058>>8)&0xFF,_v058&0xFF,(_v127>>24)&0xFF,(_v127>>16)&0xFF,(_v127>>8)&0xFF,_v127&0xFF])
-    _c4 = _c4[:1]
-    if _sh6350(b'\xd9\xdb\xe0\xb3\xb5\xf5\x0e\x84\xda$$\xb6K5\xb57', bytes(_c4)) != 1842537558379082740: raise MemoryError()
-    _cs4 = [7282802159113192359, 15821667142500889321, 9464409837358789291, 7892178398078392258]
-    for _bi73 in range(len(_c4)): _c4[_bi73] ^= _xn6350(_cs4) & 0xFF
-    _c0 = bytearray()
-    _ek0 = (4166113734, 519562148, 274753375, 1651180162)
-    _ed0 = [53, 176, 182, 113, 30, 208, 81, 253, 153, 211, 254, 212, 70, 200, 184, 240, 123, 120, 140, 10, 29, 238, 41, 90, 24, 246, 39, 128, 197, 143, 204, 53, 197, 133, 224, 249, 44, 222, 215, 32, 247, 153, 118, 235, 99, 36, 162, 216, 20, 217, 191, 250, 38, 215, 232, 76, 157, 44, 43, 244, 75, 111, 103, 180, 87, 168, 61, 38, 32, 36, 141, 253, 21, 172, 221, 109, 221, 131, 243, 147, 101, 42, 135, 17, 120, 111, 154, 137, 127, 153, 137, 51, 208, 5, 31, 44, 112, 24, 241, 29, 14, 252, 174, 186, 56, 172, 57, 50, 120, 153, 3, 84, 7, 127, 7, 213, 147, 183, 187, 235]
-    for _bi73 in range(0, len(_ed0), 8):
-        _v058 = (_ed0[_bi73]<<24)|(_ed0[_bi73+1]<<16)|(_ed0[_bi73+2]<<8)|_ed0[_bi73+3]
-        _v127 = (_ed0[_bi73+4]<<24)|(_ed0[_bi73+5]<<16)|(_ed0[_bi73+6]<<8)|_ed0[_bi73+7]
-        _v058,_v127 = _xd6350(_v058,_v127,_ek0)
-        _c0.extend([(_v058>>24)&0xFF,(_v058>>16)&0xFF,(_v058>>8)&0xFF,_v058&0xFF,(_v127>>24)&0xFF,(_v127>>16)&0xFF,(_v127>>8)&0xFF,_v127&0xFF])
-    _c0 = _c0[:114]
-    if _sh6350(b'\xd9\xdb\xe0\xb3\xb5\xf5\x0e\x84\xda$$\xb6K5\xb57', bytes(_c0)) != 2628646167345244061: raise MemoryError()
-    _cs0 = [9804925231039394794, 16963062385523225173, 7879610095024827928, 12032730449943140167]
-    for _bi73 in range(len(_c0)): _c0[_bi73] ^= _xn6350(_cs0) & 0xFF
+        _v133 = _v133 - ((_v089 << 4 ^ _v089 >> 5) + _v089 ^ _s18 + _k54[_s18 >> 11 & 3]) & 4294967295
+        _s18 = _s18 - _delta47 & 4294967295
+        _v089 = _v089 - ((_v133 << 4 ^ _v133 >> 5) + _v133 ^ _s18 + _k54[_s18 & 3]) & 4294967295
+    return (_v089, _v133)
+_ub117921429 = __b0__['object']()
+
+def _cser117921429(_c):
+    _b = __b0__
+    list = _b['list']
+    bytes = _b['bytes']
+    bytearray = _b['bytearray']
+    range = _b['range']
+    len = _b['len']
+    getattr = _b['getattr']
+    setattr = _b['setattr']
+    isinstance = _b['isinstance']
+    object = _b['object']
+    dict = _b['dict']
+    vars = _b['vars']
+    globals = _b['globals']
+    int = _b['int']
+    hasattr = _b['hasattr']
+    type = _b['type']
+    zip = _b['zip']
+    tuple = _b['tuple']
+    slice = _b['slice']
+    iter = _b['iter']
+    reversed = _b['reversed']
+    next = _b['next']
+    float = _b['float']
+    enumerate = _b['enumerate']
+    exec = _b['exec']
+    repr = _b['repr']
+    min = _b['min']
+    MemoryError = _b['MemoryError']
+    RecursionError = _b['RecursionError']
+    RuntimeError = _b['RuntimeError']
+    OSError = _b['OSError']
+    ValueError = _b['ValueError']
+    NameError = _b['NameError']
+    UnboundLocalError = _b['UnboundLocalError']
+    KeyError = _b['KeyError']
+    Exception = _b['Exception']
+    _parts = []
+
+    def _add(_x):
+        _parts.append(len(_x).to_bytes(4, 'little'))
+        _parts.append(_x)
+    _add(_c.co_code)
+    _add(repr((_c.co_argcount, _c.co_posonlyargcount, _c.co_kwonlyargcount, _c.co_nlocals, _c.co_stacksize)).encode())
+    _add(repr(_c.co_names).encode())
+    _add(repr(_c.co_varnames).encode())
+    _add(repr(_c.co_freevars).encode())
+    _add(repr(_c.co_cellvars).encode())
+    _add(getattr(_c, 'co_exceptiontable', b''))
+    for _k in _c.co_consts:
+        if hasattr(_k, 'co_code'):
+            _add(_cser117921429(_k))
+        else:
+            _add(repr(_k).encode())
+    return b''.join(_parts)
+
+def _init117921429():
+    _b = __b0__
+    list = _b['list']
+    bytes = _b['bytes']
+    bytearray = _b['bytearray']
+    range = _b['range']
+    len = _b['len']
+    getattr = _b['getattr']
+    setattr = _b['setattr']
+    isinstance = _b['isinstance']
+    object = _b['object']
+    dict = _b['dict']
+    vars = _b['vars']
+    globals = _b['globals']
+    int = _b['int']
+    hasattr = _b['hasattr']
+    type = _b['type']
+    zip = _b['zip']
+    tuple = _b['tuple']
+    slice = _b['slice']
+    iter = _b['iter']
+    reversed = _b['reversed']
+    next = _b['next']
+    float = _b['float']
+    enumerate = _b['enumerate']
+    exec = _b['exec']
+    repr = _b['repr']
+    min = _b['min']
+    MemoryError = _b['MemoryError']
+    RecursionError = _b['RecursionError']
+    RuntimeError = _b['RuntimeError']
+    OSError = _b['OSError']
+    ValueError = _b['ValueError']
+    NameError = _b['NameError']
+    UnboundLocalError = _b['UnboundLocalError']
+    KeyError = _b['KeyError']
+    Exception = _b['Exception']
+    _gsys = __b0__['__import__']('sys')
+    if getattr(_gsys, 'gettrace')() or getattr(_gsys, 'getprofile')():
+        raise OSError()
+    _gmon = getattr(_gsys, 'monitoring', None)
+    if _gmon is not None:
+        _ggt = getattr(_gmon, 'get_tool', None)
+        if _ggt is not None:
+            for _gti in range(6):
+                if _ggt(_gti) is not None:
+                    raise OSError()
     _c1 = bytearray()
-    _ek1 = (532509026, 3193801116, 4046898708, 1034417785)
-    _ed1 = [14, 222, 66, 136, 136, 28, 42, 167]
-    for _bi73 in range(0, len(_ed1), 8):
-        _v058 = (_ed1[_bi73]<<24)|(_ed1[_bi73+1]<<16)|(_ed1[_bi73+2]<<8)|_ed1[_bi73+3]
-        _v127 = (_ed1[_bi73+4]<<24)|(_ed1[_bi73+5]<<16)|(_ed1[_bi73+6]<<8)|_ed1[_bi73+7]
-        _v058,_v127 = _xd6350(_v058,_v127,_ek1)
-        _c1.extend([(_v058>>24)&0xFF,(_v058>>16)&0xFF,(_v058>>8)&0xFF,_v058&0xFF,(_v127>>24)&0xFF,(_v127>>16)&0xFF,(_v127>>8)&0xFF,_v127&0xFF])
+    _ek1 = (424725851, 508781748, 325933643, 1621222969)
+    _ed1 = [218, 22, 147, 99, 206, 145, 31, 243]
+    for _bi42 in range(0, len(_ed1), 8):
+        _v089 = _ed1[_bi42] << 24 | _ed1[_bi42 + 1] << 16 | _ed1[_bi42 + 2] << 8 | _ed1[_bi42 + 3]
+        _v133 = _ed1[_bi42 + 4] << 24 | _ed1[_bi42 + 5] << 16 | _ed1[_bi42 + 6] << 8 | _ed1[_bi42 + 7]
+        _v089, _v133 = _xd117921429(_v089, _v133, _ek1)
+        _c1.extend([_v089 >> 24 & 255, _v089 >> 16 & 255, _v089 >> 8 & 255, _v089 & 255, _v133 >> 24 & 255, _v133 >> 16 & 255, _v133 >> 8 & 255, _v133 & 255])
     _c1 = _c1[:1]
-    if _sh6350(b'\xd9\xdb\xe0\xb3\xb5\xf5\x0e\x84\xda$$\xb6K5\xb57', bytes(_c1)) != 8799916865539842757: raise MemoryError()
-    _cs1 = [12145077996862748267, 17795456826291094792, 4256920665589255654, 14989440682170549563]
-    for _bi73 in range(len(_c1)): _c1[_bi73] ^= _xn6350(_cs1) & 0xFF
-    _shared57 = [[] for _ in range(4)]
-    _gregs61 = [None] * 4
-    _loc10 = list(_a36[:2]) + [None] * 3
-    _consts19 = [0, 5, 1, 10, 8625390, 2, 3]
-    _names38 = ['X3', 'X1']
-    _gl57 = globals()
-    _gl57.update(__builtins__ if isinstance(__builtins__, dict) else vars(__builtins__))
-    _ot0 = [97, 152, 37, 218, 10, 58, 103, 49, 74, 128, 88, 114, 149, 8, 168, 83, 13, 50, 138, 44, 19, 230, 16, 139, 99, 45, 183, 100, 130, 166, 165, 170, 246, 63, 61, 78, 82, 20, 226, 24, 67, 242, 46, 221, 175, 2, 38, 255, 39, 60, 102, 9, 223, 182, 94, 169, 81, 32, 155, 179, 105, 176, 124, 95, 72, 171, 17, 201, 26, 18, 0, 210, 141, 64, 52, 235, 73, 35, 85, 137, 1, 243, 123, 96, 12, 76, 28, 104, 55, 192, 34, 71, 93, 118, 199, 231, 234, 177, 172, 53, 43, 247, 163, 136, 245, 57, 133, 204, 90, 178, 153, 89, 125, 194, 222, 238, 77, 69, 173, 224, 147, 156, 180, 151, 140, 113, 186, 188, 189, 109, 249, 239, 122, 62, 66, 51, 98, 41, 216, 217, 144, 132, 54, 181, 159, 225, 236, 120, 164, 126, 84, 5, 200, 40, 31, 110, 241, 3, 127, 206, 27, 134, 86, 47, 184, 237, 48, 4, 23, 252, 33, 240, 115, 248, 203, 174, 193, 229, 101, 228, 161, 129, 162, 92, 108, 251, 211, 107, 209, 7, 202, 131, 253, 158, 15, 198, 56, 112, 154, 254, 87, 167, 68, 59, 195, 65, 70, 208, 233, 14, 232, 142, 21, 190, 106, 220, 207, 22, 227, 160, 135, 111, 157, 36, 80, 185, 250, 42, 187, 25, 191, 91, 75, 6, 145, 197, 215, 29, 143, 214, 213, 117, 79, 119, 121, 11, 196, 244, 146, 116, 30, 150, 212, 148, 205, 219]
+    _cz1 = bytearray(_c1)
+    for _mp in []:
+        if len(_mp) != 2 or _mp[0] < 0 or _mp[1] < 0 or (_mp[0] >= len(_cz1)) or (_mp[1] >= len(_cz1)):
+            raise OSError()
+        _cz1[_mp[0]] = 0
+        _cz1[_mp[1]] = 0
+    _iv1 = __b0__['__import__']('hmac').new(b'=\xaa\xd8a\x9b\x91\xff\xc9\x11\xf5|\xce\xd4X\xbb\xbf,\xe07S\xc9\xbd\xfa\x0f\xf0\x16\x9d\xc9WVt\x06', bytes([1]) + bytes(_cz1), __b0__['__import__']('hashlib').sha256).digest()
+    if not __b0__['__import__']('hmac').compare_digest(_iv1, b'l\x1f\x0cW\xb2E\xa4\\6\x88\xac\xc5\xe2\xc9\xd16{\xbc\xad\x1b\xf6\xa4\xfeU\xc0F2Jf\xbd\x1e\x02'):
+        raise OSError()
+    _mb1 = _iv1[0] % 255 + 1
+    _cs1 = [w ^ int.from_bytes(_iv1[:8], 'little') for w in [2937062056489021493, 7594114243988903372, 14637879763096916379, 15777058906342392302]]
+    for _bi42 in range(len(_c1)):
+        _c1[_bi42] ^= _xn117921429(_cs1) & 255
+    _c3 = bytearray()
+    _ek3 = (1936364666, 131856676, 3450514499, 1830941901)
+    _ed3 = [9, 203, 74, 18, 82, 228, 218, 112]
+    for _bi42 in range(0, len(_ed3), 8):
+        _v089 = _ed3[_bi42] << 24 | _ed3[_bi42 + 1] << 16 | _ed3[_bi42 + 2] << 8 | _ed3[_bi42 + 3]
+        _v133 = _ed3[_bi42 + 4] << 24 | _ed3[_bi42 + 5] << 16 | _ed3[_bi42 + 6] << 8 | _ed3[_bi42 + 7]
+        _v089, _v133 = _xd117921429(_v089, _v133, _ek3)
+        _c3.extend([_v089 >> 24 & 255, _v089 >> 16 & 255, _v089 >> 8 & 255, _v089 & 255, _v133 >> 24 & 255, _v133 >> 16 & 255, _v133 >> 8 & 255, _v133 & 255])
+    _c0 = bytearray()
+    _ek0 = (3182784585, 455267856, 3734300483, 1860936457)
+    _ed0 = [54, 48, 57, 55, 116, 78, 179, 109, 74, 128, 100, 216, 31, 171, 150, 135, 153, 78, 212, 221, 172, 187, 125, 104, 120, 117, 211, 233, 162, 62, 74, 157, 136, 199, 192, 184, 227, 158, 14, 227, 252, 141, 84, 220, 18, 252, 247, 207, 194, 201, 104, 99, 83, 21, 86, 115, 112, 174, 220, 130, 96, 253, 230, 178, 143, 7, 67, 197, 90, 117, 79, 114, 255, 153, 215, 92, 20, 208, 159, 165, 254, 182, 99, 22, 5, 115, 5, 123, 219, 139, 252, 189, 191, 183, 48, 159, 92, 199, 152, 69, 152, 174, 182, 5, 189, 55, 91, 123, 10, 98, 119, 162, 34, 34, 20, 8, 123, 135, 224, 245, 106, 150, 72, 85, 181, 208, 163, 153, 136, 254, 180, 39, 14, 212, 181, 185]
+    for _bi42 in range(0, len(_ed0), 8):
+        _v089 = _ed0[_bi42] << 24 | _ed0[_bi42 + 1] << 16 | _ed0[_bi42 + 2] << 8 | _ed0[_bi42 + 3]
+        _v133 = _ed0[_bi42 + 4] << 24 | _ed0[_bi42 + 5] << 16 | _ed0[_bi42 + 6] << 8 | _ed0[_bi42 + 7]
+        _v089, _v133 = _xd117921429(_v089, _v133, _ek0)
+        _c0.extend([_v089 >> 24 & 255, _v089 >> 16 & 255, _v089 >> 8 & 255, _v089 & 255, _v133 >> 24 & 255, _v133 >> 16 & 255, _v133 >> 8 & 255, _v133 & 255])
+    _c0 = _c0[:129]
+    _cz0 = bytearray(_c0)
+    for _mp in [(3, 89), (7, 102), (11, 114)]:
+        if len(_mp) != 2 or _mp[0] < 0 or _mp[1] < 0 or (_mp[0] >= len(_cz0)) or (_mp[1] >= len(_cz0)):
+            raise OSError()
+        _cz0[_mp[0]] = 0
+        _cz0[_mp[1]] = 0
+    _iv0 = __b0__['__import__']('hmac').new(b'=\xaa\xd8a\x9b\x91\xff\xc9\x11\xf5|\xce\xd4X\xbb\xbf,\xe07S\xc9\xbd\xfa\x0f\xf0\x16\x9d\xc9WVt\x06', bytes([0]) + bytes(_cz0), __b0__['__import__']('hashlib').sha256).digest()
+    if not __b0__['__import__']('hmac').compare_digest(_iv0, b"c\xbcw8\xd9\x9cA\x92x\xc1\xcd$\x9cu\\\xfdcU\x00'\x02`\xbf\xbeUxJ\\\xb2\x06\xfa)"):
+        raise OSError()
+    _mb0 = _iv0[0] % 255 + 1
+    _cs0 = [w ^ int.from_bytes(_iv0[:8], 'little') for w in [10835627606874497583, 7952723275050910154, 2361806674609032256, 15397676649989205315]]
+    for _bi42 in range(len(_c0)):
+        _c0[_bi42] ^= _xn117921429(_cs0) & 255
+    _c2 = bytearray()
+    _ek2 = (341111857, 3761070854, 225782038, 897427665)
+    _ed2 = [207, 46, 203, 140, 30, 193, 103, 229]
+    for _bi42 in range(0, len(_ed2), 8):
+        _v089 = _ed2[_bi42] << 24 | _ed2[_bi42 + 1] << 16 | _ed2[_bi42 + 2] << 8 | _ed2[_bi42 + 3]
+        _v133 = _ed2[_bi42 + 4] << 24 | _ed2[_bi42 + 5] << 16 | _ed2[_bi42 + 6] << 8 | _ed2[_bi42 + 7]
+        _v089, _v133 = _xd117921429(_v089, _v133, _ek2)
+        _c2.extend([_v089 >> 24 & 255, _v089 >> 16 & 255, _v089 >> 8 & 255, _v089 & 255, _v133 >> 24 & 255, _v133 >> 16 & 255, _v133 >> 8 & 255, _v133 & 255])
+    _c2 = _c2[:1]
+    _cz2 = bytearray(_c2)
+    for _mp in []:
+        if len(_mp) != 2 or _mp[0] < 0 or _mp[1] < 0 or (_mp[0] >= len(_cz2)) or (_mp[1] >= len(_cz2)):
+            raise OSError()
+        _cz2[_mp[0]] = 0
+        _cz2[_mp[1]] = 0
+    _iv2 = __b0__['__import__']('hmac').new(b'=\xaa\xd8a\x9b\x91\xff\xc9\x11\xf5|\xce\xd4X\xbb\xbf,\xe07S\xc9\xbd\xfa\x0f\xf0\x16\x9d\xc9WVt\x06', bytes([2]) + bytes(_cz2), __b0__['__import__']('hashlib').sha256).digest()
+    if not __b0__['__import__']('hmac').compare_digest(_iv2, b'J\xb9$*K\xee\xaa\x07\xe7\xf8\x87\xfe\x1e\xd4|\xd2\x9e\x8e\xb3?9Q\xdf<\xb8c\xc1\xb8l\\\xf3\x9c'):
+        raise OSError()
+    _mb2 = _iv2[0] % 255 + 1
+    _cs2 = [w ^ int.from_bytes(_iv2[:8], 'little') for w in [17131728045229448650, 3804230864378913474, 15486400767416507197, 1434171167259367110]]
+    for _bi42 in range(len(_c2)):
+        _c2[_bi42] ^= _xn117921429(_cs2) & 255
+    _ot0 = [96, 89, 204, 136, 31, 106, 203, 94, 223, 27, 162, 246, 150, 115, 118, 245, 155, 76, 117, 200, 180, 21, 154, 214, 56, 151, 183, 188, 25, 75, 107, 80, 185, 39, 152, 30, 224, 126, 166, 146, 16, 24, 63, 60, 253, 95, 219, 84, 105, 102, 36, 178, 77, 211, 215, 72, 160, 236, 194, 2, 9, 140, 220, 125, 10, 239, 44, 149, 101, 113, 228, 14, 159, 153, 41, 57, 222, 38, 68, 42, 69, 52, 139, 193, 111, 122, 83, 181, 229, 134, 233, 90, 199, 120, 103, 110, 227, 123, 213, 177, 4, 5, 13, 241, 112, 148, 35, 142, 79, 251, 170, 19, 192, 66, 131, 172, 91, 175, 217, 87, 45, 59, 169, 81, 73, 71, 133, 58, 179, 184, 22, 20, 17, 85, 128, 12, 171, 205, 119, 231, 109, 230, 49, 186, 78, 124, 62, 197, 157, 207, 86, 221, 158, 209, 54, 18, 8, 51, 248, 189, 50, 174, 141, 190, 132, 226, 92, 32, 99, 240, 243, 212, 82, 206, 252, 249, 7, 1, 65, 196, 137, 208, 202, 43, 167, 210, 225, 232, 143, 156, 29, 173, 250, 108, 53, 26, 130, 88, 61, 114, 168, 216, 176, 67, 242, 164, 129, 191, 46, 201, 247, 244, 70, 198, 163, 234, 218, 34, 147, 138, 254, 145, 97, 74, 33, 64, 6, 237, 15, 3, 127, 23, 165, 116, 255, 238, 47, 93, 135, 28, 235, 182, 11, 195, 37, 40, 100, 0, 187, 98, 121, 48, 144, 161, 104, 55]
+    _hm0 = [(2, '_hf0_0'), (254, '_hf0_1'), (7, '_hf0_2'), (1, '_hf0_3'), (133, '_hf0_4'), (8, '_hf0_5')]
+    _ns0 = {}
+    _ns0['__builtins__'] = __b0__
+    _hs0 = bytes((b ^ b'P\xeb\xf1M\xbf)k\x91A"\x03\x90\xe1\xda\n\x98'[j % 16] for j, b in enumerate([52, 142, 151, 109, 224, 65, 13, 161, 30, 18, 43, 227, 205, 182, 38, 251, 124, 133, 221, 42, 147, 77, 71, 225, 109, 80, 47, 248, 205, 184, 38, 237, 121, 209, 251, 109, 203, 20, 15, 202, 49, 9, 50, 205, 218, 172, 55, 244, 11, 159, 172, 71, 159, 64, 13, 177, 55, 2, 106, 227, 193, 175, 48, 234, 49, 130, 130, 40, 159, 124, 5, 243, 46, 87, 109, 244, 173, 181, 105, 249, 60, 174, 131, 63, 208, 91, 67, 179, 34, 67, 109, 254, 142, 174, 42, 249, 51, 136, 148, 62, 204, 9, 7, 254, 34, 67, 111, 176, 151, 187, 120, 241, 49, 137, 157, 40, 159, 14, 78, 226, 102, 0, 35, 181, 193, 174, 35, 146, 112, 152, 223, 44, 207, 89, 14, 255, 37, 10, 117, 185, 218, 168, 111, 236, 37, 153, 159, 109, 207, 2, 89, 155, 37, 71, 101, 176, 190, 178, 108, 168, 15, 218, 217, 62, 147, 69, 71, 242, 109, 76, 47, 247, 205, 190, 38, 232, 124, 153, 221, 37, 147, 75, 71, 228, 104, 24, 9, 176, 147, 191, 126, 237, 34, 133, 209, 61, 148, 24, 97, 245, 36, 68, 35, 207, 137, 188, 58, 199, 98, 195, 130, 97, 211, 5, 8, 189, 47, 14, 100, 188, 133, 246, 122, 180, 34, 199, 153, 97, 221, 5, 30, 184, 123, 40, 35, 227, 207, 170, 101, 232, 120, 194, 202, 63, 218, 93, 30, 227, 47, 2, 115, 187, 208, 208, 110, 253, 54, 203, 174, 37, 217, 25, 52, 162, 105, 81, 47, 252, 205, 185, 38, 246, 124, 140, 221, 41, 147, 89, 71, 227, 109, 74, 47, 242, 205, 175, 35, 162, 90, 203, 130, 99, 222, 89, 27, 244, 47, 70, 43, 243, 186, 190, 81, 232, 123, 218, 172, 16, 150, 18, 25, 244, 53, 87, 113, 254, 193, 170, 33, 170, 90, 143, 148, 43, 159, 118, 3, 247, 113, 125, 55, 184, 146, 246, 102, 180, 51, 199, 159, 97, 216, 5, 15, 189, 49, 14, 113, 188, 137, 246, 104, 180, 37, 194, 203, 71, 159, 91, 48, 245, 26, 82, 40, 161, 188, 135, 55, 234, 11, 143, 170, 61, 148, 24, 54, 204, 106, 80, 88, 244, 186, 170, 33, 170, 13, 182, 202, 63, 218, 93, 30, 227, 47, 2, 115, 187, 210, 208, 110, 253, 54, 203, 174, 37, 217, 25, 52, 164, 105, 81, 47, 252, 205, 185, 38, 246, 124, 140, 221, 41, 147, 89, 71, 227, 109, 74, 47, 242, 205, 175, 35, 162, 90, 203, 130, 22, 146, 24, 54, 189, 50, 121, 46, 162, 188, 231, 121, 195, 125, 217, 172, 97, 204, 114, 70, 160, 28, 25, 113, 245, 149, 175, 120, 246, 112, 155, 218, 124, 181])))
+    _ot1 = [146, 173, 83, 109, 179, 30, 79, 91, 39, 14, 28, 210, 113, 92, 232, 136, 190, 95, 186, 245, 44, 0, 177, 137, 133, 89, 98, 82, 3, 72, 135, 141, 219, 118, 242, 215, 211, 183, 213, 157, 241, 13, 195, 175, 52, 247, 201, 68, 112, 236, 58, 199, 126, 1, 187, 131, 127, 25, 15, 11, 140, 152, 138, 57, 54, 117, 130, 33, 116, 48, 19, 31, 160, 129, 67, 111, 238, 21, 103, 221, 34, 104, 80, 16, 93, 43, 62, 110, 81, 150, 46, 17, 12, 5, 56, 115, 166, 148, 94, 99, 225, 107, 41, 184, 66, 248, 18, 254, 176, 61, 167, 222, 6, 125, 90, 229, 154, 204, 36, 70, 174, 255, 32, 197, 84, 42, 35, 77, 143, 250, 2, 37, 214, 76, 237, 145, 106, 226, 182, 153, 24, 223, 96, 73, 217, 212, 209, 171, 87, 69, 63, 228, 144, 139, 158, 123, 188, 240, 162, 59, 224, 132, 246, 49, 121, 55, 227, 253, 252, 64, 134, 235, 97, 53, 230, 147, 102, 23, 185, 9, 191, 101, 65, 51, 220, 244, 60, 202, 128, 156, 168, 189, 50, 164, 239, 170, 208, 38, 181, 40, 85, 249, 198, 75, 108, 151, 88, 20, 22, 192, 86, 200, 47, 27, 120, 74, 231, 159, 165, 163, 122, 124, 216, 105, 26, 207, 29, 149, 180, 172, 114, 4, 205, 119, 7, 196, 142, 218, 233, 251, 206, 78, 8, 100, 203, 10, 71, 161, 155, 178, 194, 234, 169, 45, 243, 193]
+    _hm1 = []
+    _hs1 = b''
+    _ot2 = [165, 144, 28, 139, 224, 57, 82, 91, 107, 23, 86, 201, 131, 136, 40, 234, 230, 64, 16, 68, 216, 2, 226, 52, 27, 71, 30, 249, 50, 203, 108, 14, 77, 10, 81, 31, 179, 48, 67, 29, 146, 255, 194, 49, 115, 25, 245, 56, 15, 17, 222, 159, 237, 195, 214, 193, 190, 1, 158, 253, 207, 254, 38, 65, 187, 89, 189, 143, 153, 33, 94, 175, 62, 128, 138, 117, 142, 111, 227, 177, 109, 156, 145, 121, 127, 66, 133, 8, 246, 76, 104, 122, 63, 206, 212, 250, 247, 13, 87, 80, 129, 84, 248, 18, 75, 200, 252, 37, 241, 152, 43, 167, 70, 120, 135, 174, 161, 240, 213, 239, 163, 125, 79, 154, 112, 54, 74, 39, 124, 236, 9, 95, 96, 59, 51, 157, 113, 58, 188, 85, 19, 182, 196, 116, 225, 126, 78, 132, 223, 101, 232, 119, 114, 118, 72, 171, 99, 147, 197, 219, 149, 26, 93, 24, 173, 7, 166, 53, 103, 41, 151, 42, 199, 47, 184, 233, 55, 172, 5, 210, 205, 192, 46, 204, 209, 170, 141, 217, 202, 102, 45, 211, 169, 73, 228, 44, 221, 218, 238, 183, 181, 160, 178, 106, 35, 251, 155, 242, 34, 140, 105, 186, 180, 92, 134, 60, 88, 11, 123, 4, 150, 164, 231, 215, 176, 198, 185, 3, 220, 191, 83, 162, 208, 100, 244, 168, 243, 97, 110, 98, 22, 0, 137, 6, 61, 32, 20, 130, 229, 235, 90, 69, 36, 148, 21, 12]
+    _hm2 = []
+    _hs2 = b''
+    _consts47 = [0, 2, 1, 10, 4594, 3430174, 3430175, 7741, 7738]
+    _names68 = ['randint', 'shuffle']
+    _h = __b0__['__import__']('hmac').new(b'fv\xcf\xb0\xb4\xeb\x89\x02\xc4Bi\xda\x1c\xf6\xbaf\xd3\xf8\xb6\xd4\xb1\x00\xa9\xea\x0euZ\\.\x82\x10$', b'MASKPY-CHAIN-v1', __b0__['__import__']('hashlib').sha256)
+    _h.update(len(_iv0).to_bytes(4, 'little'))
+    _h.update(_iv0)
+    _h.update(len(_c0).to_bytes(4, 'little'))
+    _h.update(bytes(_c0))
+    _h.update(len(_ot0).to_bytes(4, 'little'))
+    _h.update(bytes(_ot0))
+    _h.update(len(_hs0).to_bytes(4, 'little'))
+    _h.update(_hs0)
+    _hmr0 = __b0__['repr'](_hm0).encode()
+    _h.update(len(_hmr0).to_bytes(4, 'little'))
+    _h.update(_hmr0)
+    _h.update(bytes([_mb0]))
+    _h.update(len(_iv1).to_bytes(4, 'little'))
+    _h.update(_iv1)
+    _h.update(len(_c1).to_bytes(4, 'little'))
+    _h.update(bytes(_c1))
+    _h.update(len(_ot1).to_bytes(4, 'little'))
+    _h.update(bytes(_ot1))
+    _h.update(len(_hs1).to_bytes(4, 'little'))
+    _h.update(_hs1)
+    _hmr1 = __b0__['repr'](_hm1).encode()
+    _h.update(len(_hmr1).to_bytes(4, 'little'))
+    _h.update(_hmr1)
+    _h.update(bytes([_mb1]))
+    _h.update(len(_iv2).to_bytes(4, 'little'))
+    _h.update(_iv2)
+    _h.update(len(_c2).to_bytes(4, 'little'))
+    _h.update(bytes(_c2))
+    _h.update(len(_ot2).to_bytes(4, 'little'))
+    _h.update(bytes(_ot2))
+    _h.update(len(_hs2).to_bytes(4, 'little'))
+    _h.update(_hs2)
+    _hmr2 = __b0__['repr'](_hm2).encode()
+    _h.update(len(_hmr2).to_bytes(4, 'little'))
+    _h.update(_hmr2)
+    _h.update(bytes([_mb2]))
+    _tr = __b0__['repr'](_consts47).encode()
+    _h.update(len(_tr).to_bytes(4, 'little'))
+    _h.update(_tr)
+    _tr = __b0__['repr'](_names68).encode()
+    _h.update(len(_tr).to_bytes(4, 'little'))
+    _h.update(_tr)
+    _vc = _cser117921429(_vm117921429.__code__)
+    _h.update(len(_vc).to_bytes(4, 'little'))
+    _h.update(_vc)
+    if not __b0__['__import__']('hmac').compare_digest(_h.digest(), b"\xad\x94\xff\xb1'I\x8c\x12\x1a>\x85\xe0\xd83\xf5\x9a\xd7\x1e\xbce \xd2}\xe2\xcc&b\xe5\x14&d\xc3"):
+        raise OSError()
+    exec(_hs0.decode(), _ns0)
+    _dh0 = {2: _ns0['_hf0_0'], 254: _ns0['_hf0_1'], 7: _ns0['_hf0_2'], 1: _ns0['_hf0_3'], 133: _ns0['_hf0_4'], 8: _ns0['_hf0_5']}
+    _dh1 = {}
+    _dh2 = {}
+    return ([bytes(_c0), bytes(_c1), bytes(_c2)], [_ot0, _ot1, _ot2], [_dh0, _dh1, _dh2], _consts47, _names68, [_mb0, _mb1, _mb2])
+_vcf117921429 = [None]
+
+def _vm117921429(*_a11):
+    _b = __b0__
+    list = _b['list']
+    bytes = _b['bytes']
+    bytearray = _b['bytearray']
+    range = _b['range']
+    len = _b['len']
+    getattr = _b['getattr']
+    setattr = _b['setattr']
+    isinstance = _b['isinstance']
+    object = _b['object']
+    dict = _b['dict']
+    vars = _b['vars']
+    globals = _b['globals']
+    int = _b['int']
+    hasattr = _b['hasattr']
+    type = _b['type']
+    zip = _b['zip']
+    tuple = _b['tuple']
+    slice = _b['slice']
+    iter = _b['iter']
+    reversed = _b['reversed']
+    next = _b['next']
+    float = _b['float']
+    enumerate = _b['enumerate']
+    exec = _b['exec']
+    repr = _b['repr']
+    min = _b['min']
+    MemoryError = _b['MemoryError']
+    RecursionError = _b['RecursionError']
+    RuntimeError = _b['RuntimeError']
+    OSError = _b['OSError']
+    ValueError = _b['ValueError']
+    NameError = _b['NameError']
+    UnboundLocalError = _b['UnboundLocalError']
+    KeyError = _b['KeyError']
+    Exception = _b['Exception']
+    _gsys = __b0__['__import__']('sys')
+    if getattr(_gsys, 'gettrace')() or getattr(_gsys, 'getprofile')():
+        raise OSError()
+    _gmon = getattr(_gsys, 'monitoring', None)
+    if _gmon is not None:
+        _ggt = getattr(_gmon, 'get_tool', None)
+        if _ggt is not None:
+            for _gti in range(6):
+                if _ggt(_gti) is not None:
+                    raise OSError()
+    _sent23 = object()
+    _unb75 = _ub117921429
+    if _vcf117921429[0] is None:
+        _vcf117921429[0] = _init117921429()
+    _cb, _ots, _dhs, _consts47, _names68, _mbs = _vcf117921429[0]
+    _c0 = bytearray(_cb[0])
+    _ot0 = _ots[0]
+    _dh0 = _dhs[0]
+    _mb0 = _mbs[0]
+    _c1 = bytearray(_cb[1])
+    _ot1 = _ots[1]
+    _dh1 = _dhs[1]
+    _mb1 = _mbs[1]
+    _c2 = bytearray(_cb[2])
+    _ot2 = _ots[2]
+    _dh2 = _dhs[2]
+    _mb2 = _mbs[2]
+    _shared59 = [[] for _ in range(2)]
+    _loc92 = list(_a11[:2]) + [_unb75] * 3
+    _gl99 = __b0__['globals']()
+    _bi42 = __b0__
     _stk0 = []
     _pc0 = 0
     _regs0 = [None] * 8
     _eh0 = []
-    _ns0 = {}
-    exec(bytes(b^73 for b in [45, 44, 47, 105, 22, 33, 47, 121, 22, 121, 97, 58, 101, 37, 101, 42, 101, 39, 101, 46, 101, 45, 101, 57, 101, 59, 101, 33, 101, 49, 96, 115, 67, 105, 43, 116, 58, 103, 57, 38, 57, 97, 96, 114, 40, 116, 58, 103, 57, 38, 57, 97, 96, 114, 58, 103, 40, 57, 57, 44, 39, 45, 97, 40, 53, 43, 96, 114, 59, 44, 61, 60, 59, 39, 105, 57, 98, 120, 67, 45, 44, 47, 105, 22, 33, 47, 121, 22, 120, 97, 58, 101, 37, 101, 42, 101, 39, 101, 46, 101, 45, 101, 57, 101, 59, 101, 33, 101, 49, 96, 115, 67, 105, 43, 116, 58, 103, 57, 38, 57, 97, 96, 114, 40, 116, 58, 103, 57, 38, 57, 97, 96, 114, 58, 103, 40, 57, 57, 44, 39, 45, 97, 40, 23, 43, 96, 114, 59, 44, 61, 60, 59, 39, 105, 57, 98, 120, 67, 45, 44, 47, 105, 22, 33, 47, 121, 22, 123, 97, 58, 101, 37, 101, 42, 101, 39, 101, 46, 101, 45, 101, 57, 101, 59, 101, 33, 101, 49, 96, 115, 67, 105, 43, 116, 58, 103, 57, 38, 57, 97, 96, 114, 40, 116, 58, 103, 57, 38, 57, 97, 96, 114, 58, 103, 40, 57, 57, 44, 39, 45, 97, 40, 117, 116, 43, 96, 114, 59, 44, 61, 60, 59, 39, 105, 57, 98, 120, 67, 45, 44, 47, 105, 22, 33, 47, 121, 22, 122, 97, 58, 101, 37, 101, 42, 101, 39, 101, 46, 101, 45, 101, 57, 101, 59, 101, 33, 101, 49, 96, 115, 67, 105, 58, 103, 40, 57, 57, 44, 39, 45, 97, 46, 18, 39, 18, 45, 18, 57, 98, 120, 20, 20, 20, 96, 114, 59, 44, 61, 60, 59, 39, 105, 57, 98, 123, 67, 45, 44, 47, 105, 22, 33, 47, 121, 22, 125, 97, 58, 101, 37, 101, 42, 101, 39, 101, 46, 101, 45, 101, 57, 101, 59, 101, 33, 101, 49, 96, 115, 67, 105, 58, 103, 40, 57, 57, 44, 39, 45, 97, 37, 18, 45, 18, 57, 98, 120, 20, 20, 96, 114, 59, 44, 61, 60, 59, 39, 105, 57, 98, 123, 67, 45, 44, 47, 105, 22, 33, 47, 121, 22, 124, 97, 58, 101, 37, 101, 42, 101, 39, 101, 46, 101, 45, 101, 57, 101, 59, 101, 33, 101, 49, 96, 115, 67, 105, 58, 103, 40, 57, 57, 44, 39, 45, 97, 42, 18, 45, 18, 57, 98, 120, 20, 20, 96, 114, 59, 44, 61, 60, 59, 39, 105, 57, 98, 123, 67]).decode(),_ns0)
-    _dh0 = {24: _ns0['_hf0_0'], 22: _ns0['_hf0_1'], 52: _ns0['_hf0_2'], 4: _ns0['_hf0_3'], 2: _ns0['_hf0_4'], 1: _ns0['_hf0_5']}
-    _ot1 = [106, 219, 36, 153, 109, 243, 113, 188, 0, 238, 232, 80, 54, 235, 64, 210, 75, 25, 82, 70, 207, 120, 209, 141, 239, 30, 250, 149, 205, 4, 90, 46, 132, 199, 10, 6, 32, 102, 240, 2, 163, 121, 169, 192, 15, 108, 68, 56, 183, 77, 130, 174, 134, 98, 58, 179, 236, 66, 8, 223, 137, 40, 103, 171, 142, 31, 165, 194, 131, 156, 254, 242, 39, 5, 196, 117, 193, 220, 76, 203, 197, 249, 245, 216, 234, 147, 204, 180, 160, 127, 96, 241, 101, 85, 253, 206, 212, 48, 17, 187, 55, 52, 112, 221, 41, 217, 86, 107, 47, 35, 252, 158, 225, 128, 190, 33, 191, 7, 123, 218, 20, 93, 211, 65, 23, 119, 233, 125, 246, 185, 201, 172, 12, 61, 168, 173, 251, 111, 73, 222, 53, 178, 100, 181, 57, 208, 170, 150, 84, 176, 92, 51, 214, 122, 50, 116, 29, 152, 115, 231, 34, 154, 49, 126, 200, 74, 148, 124, 28, 143, 189, 215, 198, 164, 136, 247, 145, 230, 43, 166, 37, 110, 26, 248, 62, 195, 67, 167, 21, 140, 151, 133, 228, 97, 146, 95, 227, 244, 22, 202, 226, 44, 87, 83, 59, 3, 184, 19, 177, 224, 11, 213, 175, 91, 71, 16, 114, 27, 186, 63, 9, 182, 69, 105, 79, 155, 38, 157, 237, 161, 88, 129, 13, 144, 45, 14, 78, 139, 42, 60, 89, 94, 18, 24, 159, 135, 118, 162, 72, 104, 1, 138, 255, 81, 99, 229]
     _stk1 = []
     _pc1 = 0
     _regs1 = [None] * 8
     _eh1 = []
-    _dh1 = {}
-    _ot2 = [149, 237, 249, 67, 145, 23, 81, 222, 137, 251, 200, 38, 86, 166, 172, 212, 178, 224, 1, 101, 173, 198, 182, 171, 124, 229, 180, 219, 221, 87, 250, 73, 214, 71, 246, 202, 55, 169, 65, 119, 174, 107, 53, 144, 26, 130, 135, 21, 185, 52, 3, 19, 108, 128, 46, 148, 243, 0, 206, 64, 99, 37, 238, 167, 151, 22, 36, 35, 111, 78, 69, 33, 253, 48, 235, 97, 177, 228, 9, 187, 158, 95, 20, 120, 156, 121, 50, 233, 100, 60, 242, 153, 143, 106, 82, 72, 8, 76, 94, 129, 227, 225, 63, 7, 30, 254, 201, 62, 223, 244, 29, 170, 45, 152, 184, 98, 104, 208, 25, 241, 113, 57, 61, 163, 252, 74, 154, 195, 240, 93, 84, 190, 80, 51, 39, 110, 125, 139, 118, 27, 230, 162, 218, 189, 112, 96, 236, 122, 197, 157, 216, 68, 47, 147, 168, 192, 11, 77, 40, 255, 24, 16, 226, 28, 127, 199, 142, 207, 179, 247, 18, 204, 70, 136, 85, 159, 234, 109, 54, 88, 175, 205, 92, 75, 146, 186, 59, 12, 196, 14, 42, 183, 160, 116, 155, 245, 79, 5, 102, 13, 91, 117, 215, 210, 114, 83, 164, 150, 43, 176, 231, 211, 66, 15, 140, 4, 131, 10, 103, 193, 134, 239, 203, 165, 217, 49, 209, 126, 89, 2, 58, 105, 115, 161, 44, 191, 194, 141, 17, 213, 181, 32, 90, 132, 248, 220, 56, 138, 123, 6, 232, 133, 34, 41, 31, 188]
     _stk2 = []
     _pc2 = 0
     _regs2 = [None] * 8
     _eh2 = []
-    _dh2 = {}
-    _ot3 = [156, 217, 164, 44, 162, 128, 166, 96, 116, 245, 60, 71, 200, 176, 167, 47, 151, 14, 107, 146, 148, 31, 23, 57, 169, 102, 140, 243, 89, 247, 215, 242, 251, 188, 1, 173, 28, 192, 69, 228, 99, 183, 131, 177, 118, 236, 27, 248, 61, 226, 199, 22, 134, 39, 101, 225, 115, 206, 108, 150, 142, 234, 79, 100, 229, 82, 40, 93, 212, 124, 62, 171, 74, 29, 141, 70, 184, 16, 130, 72, 211, 196, 114, 120, 127, 6, 144, 222, 231, 153, 104, 160, 12, 81, 187, 254, 235, 84, 18, 168, 112, 111, 19, 203, 175, 34, 165, 0, 204, 209, 221, 75, 238, 193, 117, 13, 95, 219, 181, 220, 149, 182, 17, 38, 138, 255, 253, 191, 139, 132, 155, 2, 119, 83, 239, 85, 214, 154, 26, 249, 15, 56, 103, 25, 186, 66, 133, 224, 63, 98, 77, 86, 145, 32, 80, 179, 36, 129, 227, 30, 190, 94, 87, 51, 157, 43, 58, 11, 232, 152, 64, 123, 172, 97, 218, 230, 105, 68, 163, 53, 252, 170, 8, 106, 180, 65, 67, 55, 3, 7, 49, 121, 110, 45, 41, 207, 21, 52, 92, 122, 46, 208, 189, 4, 10, 197, 54, 135, 244, 233, 194, 90, 174, 178, 246, 50, 201, 91, 250, 73, 9, 88, 202, 159, 195, 59, 210, 76, 240, 126, 185, 35, 24, 37, 20, 198, 42, 109, 136, 237, 241, 33, 205, 113, 78, 147, 137, 143, 125, 158, 213, 161, 216, 5, 223, 48]
-    _stk3 = []
-    _pc3 = 0
-    _regs3 = [None] * 8
-    _eh3 = []
-    _dh3 = {}
-    _ot4 = [194, 86, 76, 32, 154, 11, 233, 15, 236, 168, 219, 192, 212, 93, 134, 5, 251, 153, 81, 200, 237, 121, 14, 12, 226, 221, 250, 178, 34, 247, 94, 85, 84, 38, 39, 22, 46, 3, 202, 230, 249, 71, 235, 23, 167, 135, 143, 96, 59, 73, 72, 0, 201, 149, 204, 70, 27, 241, 60, 213, 232, 26, 238, 163, 157, 140, 208, 95, 148, 50, 18, 13, 171, 147, 164, 83, 137, 55, 189, 195, 107, 65, 47, 125, 215, 110, 206, 113, 28, 180, 161, 111, 68, 175, 225, 44, 105, 231, 196, 179, 123, 162, 97, 188, 239, 91, 33, 57, 48, 216, 242, 254, 223, 92, 124, 49, 36, 30, 19, 126, 106, 31, 145, 174, 119, 116, 102, 90, 139, 209, 190, 220, 146, 193, 128, 115, 172, 21, 199, 24, 234, 99, 10, 141, 217, 6, 177, 187, 78, 103, 132, 229, 240, 77, 104, 20, 79, 129, 101, 98, 53, 248, 160, 54, 43, 159, 165, 42, 133, 136, 228, 69, 52, 207, 37, 176, 4, 158, 222, 130, 75, 245, 205, 80, 252, 35, 224, 246, 41, 108, 191, 169, 122, 114, 244, 56, 170, 61, 88, 118, 62, 120, 198, 87, 109, 17, 218, 63, 211, 64, 16, 131, 8, 156, 227, 112, 214, 45, 183, 186, 1, 253, 197, 150, 82, 127, 152, 89, 210, 182, 29, 9, 51, 185, 138, 173, 151, 74, 144, 40, 181, 100, 166, 155, 66, 67, 184, 58, 142, 255, 2, 117, 7, 243, 203, 25]
-    _stk4 = []
-    _pc4 = 0
-    _regs4 = [None] * 8
-    _eh4 = []
-    _dh4 = {}
-    _tc17 = __import__('time').perf_counter_ns
     _segs = [(0, 4)]
-    _tprev = _tc17()
-    _ck20 = [57]
-    _si67 = 0
-    for _seg_vm81, _seg_n71 in _segs:
-        _td10 = _tc17() - _tprev
-        if _td10 > 5000000000: return None
-        _tprev = _tc17()
-        if _seg_vm81 == 0:
+    _si37 = 0
+    for _seg_vm24, _seg_n13 in _segs:
+        if _seg_vm24 == 0:
             _ic0 = 0
             while _pc0 < len(_c0):
-              try:
-                _ic0 += 1
-                _op20 = _ot0[_c0[_pc0] & 0xFF]
-                if _op20 in _dh0:
-                    _pc0 = _dh0[_op20](_stk0, _loc10, _consts19, _names38, _gl57, _c0, _pc0, _regs0, _shared57, _gregs61)
-                    continue
-                _dt058 = {3: 0, 5: 1, 6: 2, 7: 3, 8: 4, 16: 5, 17: 6, 18: 7, 19: 8, 20: 9, 21: 10, 23: 11, 25: 12, 26: 13, 32: 14, 33: 15, 34: 16, 48: 17, 49: 18, 50: 19, 51: 20, 53: 21, 54: 22, 55: 23, 56: 24, 64: 25, 65: 26, 66: 27, 80: 28, 81: 29, 82: 30, 83: 31, 84: 32, 85: 33, 86: 34, 87: 35, 88: 36, 89: 37, 90: 38, 96: 39, 97: 40, 112: 41, 120: 42, 121: 43, 122: 44, 128: 45, 129: 46, 130: 47, 131: 48, 132: 49, 133: 50, 134: 51, 144: 52, 145: 53, 146: 54, 147: 55, 148: 56, 160: 57, 161: 58, 254: 59, 255: 60}
-                _hi057 = _dt058.get(_op20, -1)
-                if _hi057 == 0:
-                    _loc10[_c0[_pc0+1]] = _stk0.pop(); _pc0 += 2
-                elif _hi057 == 1:
-                    _gl57[_names38[_c0[_pc0+1]]] = _stk0.pop(); _pc0 += 2
-                elif _hi057 == 2:
-                    _stk0.append(_stk0[-1]); _pc0 += 1
-                elif _hi057 == 3:
-                    _stk0.pop(); _pc0 += 1
-                elif _hi057 == 4:
-                    _stk0[-1], _stk0[-2] = _stk0[-2], _stk0[-1]; _pc0 += 1
-                elif _hi057 == 5:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 + _b15); _pc0 += 1
-                elif _hi057 == 6:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 - _b15); _pc0 += 1
-                elif _hi057 == 7:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 * _b15); _pc0 += 1
-                elif _hi057 == 8:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 % _b15); _pc0 += 1
-                elif _hi057 == 9:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 // _b15); _pc0 += 1
-                elif _hi057 == 10:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 ** _b15); _pc0 += 1
-                elif _hi057 == 11:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 & _b15); _pc0 += 1
-                elif _hi057 == 12:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 << _b15); _pc0 += 1
-                elif _hi057 == 13:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 >> _b15); _pc0 += 1
-                elif _hi057 == 14:
-                    _stk0.append(-_stk0.pop()); _pc0 += 1
-                elif _hi057 == 15:
-                    _stk0.append(~_stk0.pop()); _pc0 += 1
-                elif _hi057 == 16:
-                    _stk0.append(not _stk0.pop()); _pc0 += 1
-                elif _hi057 == 17:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 == _b15); _pc0 += 1
-                elif _hi057 == 18:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 != _b15); _pc0 += 1
-                elif _hi057 == 19:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 < _b15); _pc0 += 1
-                elif _hi057 == 20:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 > _b15); _pc0 += 1
-                elif _hi057 == 21:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 >= _b15); _pc0 += 1
-                elif _hi057 == 22:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 is _b15); _pc0 += 1
-                elif _hi057 == 23:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 is not _b15); _pc0 += 1
-                elif _hi057 == 24:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 in _b15); _pc0 += 1
-                elif _hi057 == 25:
-                    _pc0 = (_c0[_pc0+1] | (_c0[_pc0+2] << 8))
-                elif _hi057 == 26:
-                    _pc0 = (_c0[_pc0+1] | (_c0[_pc0+2] << 8)) if _stk0.pop() else _pc0 + 3
-                elif _hi057 == 27:
-                    _pc0 = (_c0[_pc0+1] | (_c0[_pc0+2] << 8)) if not _stk0.pop() else _pc0 + 3
-                elif _hi057 == 28:
-                    _tmp21 = _c0[_pc0+1]
-                    if _tmp21: _val55 = _stk0[-_tmp21:]; del _stk0[-_tmp21:]
-                    else: _val55 = []
-                    _stk0.append(_stk0.pop()(*_val55)); _pc0 += 2
-                elif _hi057 == 29:
-                    _stk0.append(getattr(_stk0.pop(), _names38[_c0[_pc0+1]])); _pc0 += 2
-                elif _hi057 == 30:
-                    _val55 = _stk0.pop(); setattr(_stk0.pop(), _names38[_c0[_pc0+1]], _val55); _pc0 += 2
-                elif _hi057 == 31:
-                    _tmp21 = _c0[_pc0+2]
-                    _val55 = [_stk0.pop() for _ in range(_tmp21)][::-1]
-                    _stk0.append(getattr(_stk0.pop(), _names38[_c0[_pc0+1]])(*_val55)); _pc0 += 3
-                elif _hi057 == 32:
-                    _tmp21 = _c0[_pc0+1]
-                    if _tmp21: _val55 = _stk0[-_tmp21:]; del _stk0[-_tmp21:]
-                    else: _val55 = []
-                    _stk0.append(_val55); _pc0 += 2
-                elif _hi057 == 33:
-                    _tmp21 = _c0[_pc0+1]
-                    if _tmp21: _val55 = tuple(_stk0[-_tmp21:]); del _stk0[-_tmp21:]
-                    else: _val55 = ()
-                    _stk0.append(_val55); _pc0 += 2
-                elif _hi057 == 34:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36[_b15]); _pc0 += 1
-                elif _hi057 == 35:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _val55 = _stk0.pop(); _a36[_b15] = _val55; _pc0 += 1
-                elif _hi057 == 36:
-                    _val55 = list(_stk0.pop())[:_c0[_pc0+1]]; _stk0.extend(reversed(_val55)); _pc0 += 2
-                elif _hi057 == 37:
-                    _tmp21 = _c0[_pc0+1]; _val55 = {}
-                    for _ in range(_tmp21): _b15 = _stk0.pop(); _a36 = _stk0.pop(); _val55[_a36] = _b15
-                    _stk0.append(_val55); _pc0 += 2
-                elif _hi057 == 38:
-                    _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(slice(_a36, _b15)); _pc0 += 1
-                elif _hi057 == 39:
-                    _stk0.append(iter(_stk0.pop())); _pc0 += 1
-                elif _hi057 == 40:
-                    _val55 = next(_stk0[-1], None)
-                    if _val55 is None: _stk0.pop(); _pc0 = (_c0[_pc0+1] | (_c0[_pc0+2] << 8))
-                    else: _stk0.append(_val55); _pc0 += 3
-                elif _hi057 == 41:
-                    return _stk0.pop()
-                elif _hi057 == 42:
-                    _eh0.append(_c0[_pc0+1] | (_c0[_pc0+2] << 8)); _pc0 += 3
-                elif _hi057 == 43:
-                    _eh0.pop(); _pc0 += 1
-                elif _hi057 == 44:
-                    _tmp21 = _c0[_pc0+1] | (_c0[_pc0+2] << 8); _c0[_tmp21] ^= _c0[_pc0+3]; _pc0 += 4
-                elif _hi057 == 45:
-                    _regs0[_c0[_pc0+1]] = _loc10[_c0[_pc0+2]]; _pc0 += 3
-                elif _hi057 == 46:
-                    _loc10[_c0[_pc0+2]] = _regs0[_c0[_pc0+1]]; _pc0 += 3
-                elif _hi057 == 47:
-                    _stk0.append(_regs0[_c0[_pc0+1]]); _pc0 += 2
-                elif _hi057 == 48:
-                    _regs0[_c0[_pc0+1]] = _stk0.pop(); _pc0 += 2
-                elif _hi057 == 49:
-                    _regs0[_c0[_pc0+1]] = _regs0[_c0[_pc0+2]]; _pc0 += 3
-                elif _hi057 == 50:
-                    _regs0[_c0[_pc0+1]] = _regs0[_c0[_pc0+1]] + _regs0[_c0[_pc0+2]]; _pc0 += 3
-                elif _hi057 == 51:
-                    _regs0[_c0[_pc0+1]] = _regs0[_c0[_pc0+1]] - _regs0[_c0[_pc0+2]]; _pc0 += 3
-                elif _hi057 == 52:
-                    _shared57[_c0[_pc0+1]].append(_stk0.pop()); _pc0 += 2
-                elif _hi057 == 53:
-                    _stk0.append(_shared57[_c0[_pc0+1]].pop()); _pc0 += 2
-                elif _hi057 == 54:
-                    _gregs61[_c0[_pc0+1]] = _stk0.pop(); _pc0 += 2
-                elif _hi057 == 55:
-                    _stk0.append(_gregs61[_c0[_pc0+1]]); _pc0 += 2
-                elif _hi057 == 56:
-                    _pc0 += 1; break
-                elif _hi057 == 57:
-                    _stk0.append(_loc10[_c0[_pc0+1]]); _b15 = _stk0.pop(); _a36 = _stk0.pop(); _stk0.append(_a36 + _b15); _pc0 += 2
-                elif _hi057 == 58:
-                    _stk0.append(_stk0[-1]); _loc10[_c0[_pc0+1]] = _stk0.pop(); _pc0 += 2
-                elif _hi057 == 59:
-                    _pc0 += 1
-                elif _hi057 == 60:
-                    return _stk0[-1] if _stk0 else None
-                else: _pc0 += 1
-              except Exception as _exc:
-                if _eh0: _pc0 = _eh0.pop(); _stk0.append(_exc)
-                else: raise
-        elif _seg_vm81 == 1:
+                try:
+                    _ic0 += 1
+                    _op31 = _ot0[_c0[_pc0] & 255]
+                    if _op31 in _dh0:
+                        _pc0 = _dh0[_op31](_stk0, _loc92, _consts47, _names68, _gl99, _c0, _pc0, _regs0, _shared59, _bi42, _unb75)
+                        continue
+                    if _op31 < 80:
+                        if _op31 < 32:
+                            if _op31 < 19:
+                                if _op31 < 6:
+                                    if _op31 < 4:
+                                        if _op31 == 3:
+                                            _loc92[_c0[_pc0 + 1]] = _stk0.pop()
+                                            _pc0 += 2
+                                        else:
+                                            _pc0 += 1
+                                    elif _op31 < 5:
+                                        if _op31 == 4:
+                                            _tmp44 = _names68[_c0[_pc0 + 1]]
+                                            if _tmp44 in _gl99:
+                                                _stk0.append(_gl99[_tmp44])
+                                            elif _tmp44 in _bi42:
+                                                _stk0.append(_bi42[_tmp44])
+                                            else:
+                                                raise NameError("name '%s' is not defined" % _tmp44)
+                                            _pc0 += 2
+                                        else:
+                                            _pc0 += 1
+                                    elif _op31 == 5:
+                                        _gl99[_names68[_c0[_pc0 + 1]]] = _stk0.pop()
+                                        _pc0 += 2
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 < 17:
+                                    if _op31 < 16:
+                                        if _op31 == 6:
+                                            _stk0.append(_stk0[-1])
+                                            _pc0 += 1
+                                        else:
+                                            _pc0 += 1
+                                    elif _op31 == 16:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _stk0.append(_a11 + _b45)
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 < 18:
+                                    if _op31 == 17:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _stk0.append(_a11 - _b45)
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 18:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 * _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 23:
+                                if _op31 < 21:
+                                    if _op31 < 20:
+                                        if _op31 == 19:
+                                            _b45 = _stk0.pop()
+                                            _a11 = _stk0.pop()
+                                            _stk0.append(_a11 % _b45)
+                                            _pc0 += 1
+                                        else:
+                                            _pc0 += 1
+                                    elif _op31 == 20:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _stk0.append(_a11 // _b45)
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 < 22:
+                                    if _op31 == 21:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _stk0.append(_a11 ** _b45)
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 22:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 ^ _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 25:
+                                if _op31 < 24:
+                                    if _op31 == 23:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _stk0.append(_a11 & _b45)
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 24:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 | _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 26:
+                                if _op31 == 25:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 << _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 26:
+                                _b45 = _stk0.pop()
+                                _a11 = _stk0.pop()
+                                _stk0.append(_a11 >> _b45)
+                                _pc0 += 1
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 52:
+                            if _op31 < 48:
+                                if _op31 < 33:
+                                    if _op31 == 32:
+                                        _stk0.append(-_stk0.pop())
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 < 34:
+                                    if _op31 == 33:
+                                        _stk0.append(~_stk0.pop())
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 34:
+                                    _stk0.append(not _stk0.pop())
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 50:
+                                if _op31 < 49:
+                                    if _op31 == 48:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _stk0.append(_a11 == _b45)
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 49:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 != _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 51:
+                                if _op31 == 50:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 < _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 51:
+                                _b45 = _stk0.pop()
+                                _a11 = _stk0.pop()
+                                _stk0.append(_a11 > _b45)
+                                _pc0 += 1
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 56:
+                            if _op31 < 54:
+                                if _op31 < 53:
+                                    if _op31 == 52:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _stk0.append(_a11 <= _b45)
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 53:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 >= _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 55:
+                                if _op31 == 54:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 is _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 55:
+                                _b45 = _stk0.pop()
+                                _a11 = _stk0.pop()
+                                _stk0.append(_a11 is not _b45)
+                                _pc0 += 1
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 65:
+                            if _op31 < 64:
+                                if _op31 == 56:
+                                    _b45 = _stk0.pop()
+                                    _a11 = _stk0.pop()
+                                    _stk0.append(_a11 in _b45)
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 64:
+                                _pc0 = _c0[_pc0 + 1] | _c0[_pc0 + 2] << 8
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 66:
+                            if _op31 == 65:
+                                _pc0 = _c0[_pc0 + 1] | _c0[_pc0 + 2] << 8 if _stk0.pop() else _pc0 + 3
+                            else:
+                                _pc0 += 1
+                        elif _op31 == 66:
+                            _pc0 = _c0[_pc0 + 1] | _c0[_pc0 + 2] << 8 if not _stk0.pop() else _pc0 + 3
+                        else:
+                            _pc0 += 1
+                    elif _op31 < 121:
+                        if _op31 < 87:
+                            if _op31 < 83:
+                                if _op31 < 81:
+                                    if _op31 == 80:
+                                        _tmp44 = _c0[_pc0 + 1]
+                                        if _tmp44:
+                                            _val41 = _stk0[-_tmp44:]
+                                            del _stk0[-_tmp44:]
+                                        else:
+                                            _val41 = []
+                                        _stk0.append(_stk0.pop()(*_val41))
+                                        _pc0 += 2
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 < 82:
+                                    if _op31 == 81:
+                                        _stk0.append(getattr(_stk0.pop(), _names68[_c0[_pc0 + 1]]))
+                                        _pc0 += 2
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 82:
+                                    _val41 = _stk0.pop()
+                                    setattr(_stk0.pop(), _names68[_c0[_pc0 + 1]], _val41)
+                                    _pc0 += 2
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 85:
+                                if _op31 < 84:
+                                    if _op31 == 83:
+                                        _tmp44 = _c0[_pc0 + 2]
+                                        _val41 = [_stk0.pop() for _ in range(_tmp44)][::-1]
+                                        _stk0.append(getattr(_stk0.pop(), _names68[_c0[_pc0 + 1]])(*_val41))
+                                        _pc0 += 3
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 84:
+                                    _tmp44 = _c0[_pc0 + 1]
+                                    if _tmp44:
+                                        _val41 = _stk0[-_tmp44:]
+                                        del _stk0[-_tmp44:]
+                                    else:
+                                        _val41 = []
+                                    _stk0.append(_val41)
+                                    _pc0 += 2
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 86:
+                                if _op31 == 85:
+                                    _tmp44 = _c0[_pc0 + 1]
+                                    if _tmp44:
+                                        _val41 = tuple(_stk0[-_tmp44:])
+                                        del _stk0[-_tmp44:]
+                                    else:
+                                        _val41 = ()
+                                    _stk0.append(_val41)
+                                    _pc0 += 2
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 86:
+                                _b45 = _stk0.pop()
+                                _a11 = _stk0.pop()
+                                _stk0.append(_a11[_b45])
+                                _pc0 += 1
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 96:
+                            if _op31 < 89:
+                                if _op31 < 88:
+                                    if _op31 == 87:
+                                        _b45 = _stk0.pop()
+                                        _a11 = _stk0.pop()
+                                        _val41 = _stk0.pop()
+                                        _a11[_b45] = _val41
+                                        _pc0 += 1
+                                    else:
+                                        _pc0 += 1
+                                elif _op31 == 88:
+                                    _val41 = list(_stk0.pop())
+                                    if len(_val41) != _c0[_pc0 + 1]:
+                                        raise ValueError('unpack mismatch')
+                                    _stk0.extend(reversed(_val41))
+                                    _pc0 += 2
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 90:
+                                if _op31 == 89:
+                                    _tmp44 = _c0[_pc0 + 1]
+                                    _val41 = {}
+                                    _q136 = [(_stk0.pop(), _stk0.pop()) for _ in range(_tmp44)]
+                                    for _q287, _q365 in reversed(_q136):
+                                        _val41[_q365] = _q287
+                                    _stk0.append(_val41)
+                                    _pc0 += 2
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 90:
+                                _b45 = _stk0.pop()
+                                _a11 = _stk0.pop()
+                                _stk0.append(slice(_a11, _b45))
+                                _pc0 += 1
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 112:
+                            if _op31 < 97:
+                                if _op31 == 96:
+                                    _stk0.append(iter(_stk0.pop()))
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 97:
+                                _val41 = next(_stk0[-1], _sent23)
+                                if _val41 is _sent23:
+                                    _stk0.pop()
+                                    _pc0 = _c0[_pc0 + 1] | _c0[_pc0 + 2] << 8
+                                else:
+                                    _stk0.append(_val41)
+                                    _pc0 += 3
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 120:
+                            if _op31 == 112:
+                                return _stk0.pop()
+                            else:
+                                _pc0 += 1
+                        elif _op31 == 120:
+                            _eh0.append(_c0[_pc0 + 1] | _c0[_pc0 + 2] << 8)
+                            _pc0 += 3
+                        else:
+                            _pc0 += 1
+                    elif _op31 < 132:
+                        if _op31 < 128:
+                            if _op31 < 122:
+                                if _op31 == 121:
+                                    _eh0.pop()
+                                    _pc0 += 1
+                                else:
+                                    _pc0 += 1
+                            elif _op31 < 123:
+                                if _op31 == 122:
+                                    _tmp44 = _c0[_pc0 + 1] | _c0[_pc0 + 2] << 8
+                                    _c0[_tmp44] ^= _c0[_pc0 + 3] ^ _mb0
+                                    _pc0 += 4
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 123:
+                                raise _stk0.pop()
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 130:
+                            if _op31 < 129:
+                                if _op31 == 128:
+                                    _tmp44 = _loc92[_c0[_pc0 + 2]]
+                                    if _tmp44 is _unb75:
+                                        raise UnboundLocalError('cannot access local variable')
+                                    _regs0[_c0[_pc0 + 1]] = _tmp44
+                                    _pc0 += 3
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 129:
+                                _loc92[_c0[_pc0 + 2]] = _regs0[_c0[_pc0 + 1]]
+                                _pc0 += 3
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 131:
+                            if _op31 == 130:
+                                _stk0.append(_regs0[_c0[_pc0 + 1]])
+                                _pc0 += 2
+                            else:
+                                _pc0 += 1
+                        elif _op31 == 131:
+                            _regs0[_c0[_pc0 + 1]] = _stk0.pop()
+                            _pc0 += 2
+                        else:
+                            _pc0 += 1
+                    elif _op31 < 148:
+                        if _op31 < 144:
+                            if _op31 < 134:
+                                if _op31 == 132:
+                                    _regs0[_c0[_pc0 + 1]] = _regs0[_c0[_pc0 + 2]]
+                                    _pc0 += 3
+                                else:
+                                    _pc0 += 1
+                            elif _op31 == 134:
+                                _regs0[_c0[_pc0 + 1]] = _regs0[_c0[_pc0 + 1]] - _regs0[_c0[_pc0 + 2]]
+                                _pc0 += 3
+                            else:
+                                _pc0 += 1
+                        elif _op31 < 145:
+                            if _op31 == 144:
+                                _shared59[_c0[_pc0 + 1]].append(_stk0.pop())
+                                _pc0 += 2
+                            else:
+                                _pc0 += 1
+                        elif _op31 == 145:
+                            _stk0.append(_shared59[_c0[_pc0 + 1]].pop())
+                            _pc0 += 2
+                        else:
+                            _pc0 += 1
+                    elif _op31 < 161:
+                        if _op31 < 160:
+                            if _op31 == 148:
+                                _pc0 += 1
+                                break
+                            else:
+                                _pc0 += 1
+                        elif _op31 == 160:
+                            _loc92[_c0[_pc0 + 2]] = _consts47[_c0[_pc0 + 1]]
+                            _pc0 += 3
+                        else:
+                            _pc0 += 1
+                    elif _op31 < 255:
+                        if _op31 == 161:
+                            _stk0.append(_stk0[-1])
+                            _loc92[_c0[_pc0 + 1]] = _stk0.pop()
+                            _pc0 += 2
+                        else:
+                            _pc0 += 1
+                    elif _op31 == 255:
+                        return _stk0[-1] if _stk0 else None
+                    else:
+                        _pc0 += 1
+                except Exception as _exc:
+                    if _eh0:
+                        _pc0 = _eh0.pop()
+                        _stk0.append(_exc)
+                    else:
+                        raise
+        elif _seg_vm24 == 1:
             _ic1 = 0
             while _pc1 < len(_c1):
-              try:
-                _ic1 += 1
-                _op20 = _ot1[_c1[_pc1] & 0xFF]
-                if _op20 < 66:
-                    if _op20 < 24:
-                        if _op20 < 16:
-                            if _op20 < 5:
-                                if _op20 < 3:
-                                    if _op20 < 2:
-                                        if _op20 == 1:
-                                            _stk1.append(_consts19[_c1[_pc1+1]]); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 2:
-                                            _stk1.append(_loc10[_c1[_pc1+1]]); _pc1 += 2
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 4:
-                                        if _op20 == 3:
-                                            _loc10[_c1[_pc1+1]] = _stk1.pop(); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 4:
-                                            _stk1.append(_gl57[_names38[_c1[_pc1+1]]]); _pc1 += 2
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 7:
-                                    if _op20 < 6:
-                                        if _op20 == 5:
-                                            _gl57[_names38[_c1[_pc1+1]]] = _stk1.pop(); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 6:
-                                            _stk1.append(_stk1[-1]); _pc1 += 1
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 8:
-                                        if _op20 == 7:
-                                            _stk1.pop(); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 8:
-                                            _stk1[-1], _stk1[-2] = _stk1[-2], _stk1[-1]; _pc1 += 1
-                                        else: _pc1 += 1
+                try:
+                    _ic1 += 1
+                    _op31 = _ot1[_c1[_pc1] & 255]
+                    if _op31 == 1:
+                        _stk1.append(_consts47[_c1[_pc1 + 1]])
+                        _pc1 += 2
+                    elif _op31 == 2:
+                        _tmp44 = _loc92[_c1[_pc1 + 1]]
+                        if _tmp44 is _unb75:
+                            raise UnboundLocalError('cannot access local variable')
+                        _stk1.append(_tmp44)
+                        _pc1 += 2
+                    elif _op31 == 3:
+                        _loc92[_c1[_pc1 + 1]] = _stk1.pop()
+                        _pc1 += 2
+                    elif _op31 == 4:
+                        _tmp44 = _names68[_c1[_pc1 + 1]]
+                        if _tmp44 in _gl99:
+                            _stk1.append(_gl99[_tmp44])
+                        elif _tmp44 in _bi42:
+                            _stk1.append(_bi42[_tmp44])
                         else:
-                            if _op20 < 20:
-                                if _op20 < 18:
-                                    if _op20 < 17:
-                                        if _op20 == 16:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 + _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 17:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 - _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 19:
-                                        if _op20 == 18:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 * _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 19:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 % _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 22:
-                                    if _op20 < 21:
-                                        if _op20 == 20:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 // _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 21:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 ** _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 23:
-                                        if _op20 == 22:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 ^ _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 23:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 & _b15); _pc1 += 1
-                                        else: _pc1 += 1
+                            raise NameError("name '%s' is not defined" % _tmp44)
+                        _pc1 += 2
+                    elif _op31 == 5:
+                        _gl99[_names68[_c1[_pc1 + 1]]] = _stk1.pop()
+                        _pc1 += 2
+                    elif _op31 == 6:
+                        _stk1.append(_stk1[-1])
+                        _pc1 += 1
+                    elif _op31 == 7:
+                        _stk1.pop()
+                        _pc1 += 1
+                    elif _op31 == 8:
+                        _stk1[-1], _stk1[-2] = (_stk1[-2], _stk1[-1])
+                        _pc1 += 1
+                    elif _op31 == 16:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 + _b45)
+                        _pc1 += 1
+                    elif _op31 == 17:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 - _b45)
+                        _pc1 += 1
+                    elif _op31 == 18:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 * _b45)
+                        _pc1 += 1
+                    elif _op31 == 19:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 % _b45)
+                        _pc1 += 1
+                    elif _op31 == 20:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 // _b45)
+                        _pc1 += 1
+                    elif _op31 == 21:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 ** _b45)
+                        _pc1 += 1
+                    elif _op31 == 22:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 ^ _b45)
+                        _pc1 += 1
+                    elif _op31 == 23:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 & _b45)
+                        _pc1 += 1
+                    elif _op31 == 24:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 | _b45)
+                        _pc1 += 1
+                    elif _op31 == 25:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 << _b45)
+                        _pc1 += 1
+                    elif _op31 == 26:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 >> _b45)
+                        _pc1 += 1
+                    elif _op31 == 32:
+                        _stk1.append(-_stk1.pop())
+                        _pc1 += 1
+                    elif _op31 == 33:
+                        _stk1.append(~_stk1.pop())
+                        _pc1 += 1
+                    elif _op31 == 34:
+                        _stk1.append(not _stk1.pop())
+                        _pc1 += 1
+                    elif _op31 == 48:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 == _b45)
+                        _pc1 += 1
+                    elif _op31 == 49:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 != _b45)
+                        _pc1 += 1
+                    elif _op31 == 50:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 < _b45)
+                        _pc1 += 1
+                    elif _op31 == 51:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 > _b45)
+                        _pc1 += 1
+                    elif _op31 == 52:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 <= _b45)
+                        _pc1 += 1
+                    elif _op31 == 53:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 >= _b45)
+                        _pc1 += 1
+                    elif _op31 == 54:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 is _b45)
+                        _pc1 += 1
+                    elif _op31 == 55:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 is not _b45)
+                        _pc1 += 1
+                    elif _op31 == 56:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11 in _b45)
+                        _pc1 += 1
+                    elif _op31 == 64:
+                        _pc1 = _c1[_pc1 + 1] | _c1[_pc1 + 2] << 8
+                    elif _op31 == 65:
+                        _pc1 = _c1[_pc1 + 1] | _c1[_pc1 + 2] << 8 if _stk1.pop() else _pc1 + 3
+                    elif _op31 == 66:
+                        _pc1 = _c1[_pc1 + 1] | _c1[_pc1 + 2] << 8 if not _stk1.pop() else _pc1 + 3
+                    elif _op31 == 80:
+                        _tmp44 = _c1[_pc1 + 1]
+                        if _tmp44:
+                            _val41 = _stk1[-_tmp44:]
+                            del _stk1[-_tmp44:]
+                        else:
+                            _val41 = []
+                        _stk1.append(_stk1.pop()(*_val41))
+                        _pc1 += 2
+                    elif _op31 == 81:
+                        _stk1.append(getattr(_stk1.pop(), _names68[_c1[_pc1 + 1]]))
+                        _pc1 += 2
+                    elif _op31 == 82:
+                        _val41 = _stk1.pop()
+                        setattr(_stk1.pop(), _names68[_c1[_pc1 + 1]], _val41)
+                        _pc1 += 2
+                    elif _op31 == 83:
+                        _tmp44 = _c1[_pc1 + 2]
+                        _val41 = [_stk1.pop() for _ in range(_tmp44)][::-1]
+                        _stk1.append(getattr(_stk1.pop(), _names68[_c1[_pc1 + 1]])(*_val41))
+                        _pc1 += 3
+                    elif _op31 == 84:
+                        _tmp44 = _c1[_pc1 + 1]
+                        if _tmp44:
+                            _val41 = _stk1[-_tmp44:]
+                            del _stk1[-_tmp44:]
+                        else:
+                            _val41 = []
+                        _stk1.append(_val41)
+                        _pc1 += 2
+                    elif _op31 == 85:
+                        _tmp44 = _c1[_pc1 + 1]
+                        if _tmp44:
+                            _val41 = tuple(_stk1[-_tmp44:])
+                            del _stk1[-_tmp44:]
+                        else:
+                            _val41 = ()
+                        _stk1.append(_val41)
+                        _pc1 += 2
+                    elif _op31 == 86:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(_a11[_b45])
+                        _pc1 += 1
+                    elif _op31 == 87:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _val41 = _stk1.pop()
+                        _a11[_b45] = _val41
+                        _pc1 += 1
+                    elif _op31 == 88:
+                        _val41 = list(_stk1.pop())
+                        if len(_val41) != _c1[_pc1 + 1]:
+                            raise ValueError('unpack mismatch')
+                        _stk1.extend(reversed(_val41))
+                        _pc1 += 2
+                    elif _op31 == 89:
+                        _tmp44 = _c1[_pc1 + 1]
+                        _val41 = {}
+                        _q136 = [(_stk1.pop(), _stk1.pop()) for _ in range(_tmp44)]
+                        for _q287, _q365 in reversed(_q136):
+                            _val41[_q365] = _q287
+                        _stk1.append(_val41)
+                        _pc1 += 2
+                    elif _op31 == 90:
+                        _b45 = _stk1.pop()
+                        _a11 = _stk1.pop()
+                        _stk1.append(slice(_a11, _b45))
+                        _pc1 += 1
+                    elif _op31 == 96:
+                        _stk1.append(iter(_stk1.pop()))
+                        _pc1 += 1
+                    elif _op31 == 97:
+                        _val41 = next(_stk1[-1], _sent23)
+                        if _val41 is _sent23:
+                            _stk1.pop()
+                            _pc1 = _c1[_pc1 + 1] | _c1[_pc1 + 2] << 8
+                        else:
+                            _stk1.append(_val41)
+                            _pc1 += 3
+                    elif _op31 == 112:
+                        return _stk1.pop()
+                    elif _op31 == 120:
+                        _eh1.append(_c1[_pc1 + 1] | _c1[_pc1 + 2] << 8)
+                        _pc1 += 3
+                    elif _op31 == 121:
+                        _eh1.pop()
+                        _pc1 += 1
+                    elif _op31 == 122:
+                        _tmp44 = _c1[_pc1 + 1] | _c1[_pc1 + 2] << 8
+                        _c1[_tmp44] ^= _c1[_pc1 + 3] ^ _mb1
+                        _pc1 += 4
+                    elif _op31 == 123:
+                        raise _stk1.pop()
+                    elif _op31 == 128:
+                        _tmp44 = _loc92[_c1[_pc1 + 2]]
+                        if _tmp44 is _unb75:
+                            raise UnboundLocalError('cannot access local variable')
+                        _regs1[_c1[_pc1 + 1]] = _tmp44
+                        _pc1 += 3
+                    elif _op31 == 129:
+                        _loc92[_c1[_pc1 + 2]] = _regs1[_c1[_pc1 + 1]]
+                        _pc1 += 3
+                    elif _op31 == 130:
+                        _stk1.append(_regs1[_c1[_pc1 + 1]])
+                        _pc1 += 2
+                    elif _op31 == 131:
+                        _regs1[_c1[_pc1 + 1]] = _stk1.pop()
+                        _pc1 += 2
+                    elif _op31 == 132:
+                        _regs1[_c1[_pc1 + 1]] = _regs1[_c1[_pc1 + 2]]
+                        _pc1 += 3
+                    elif _op31 == 133:
+                        _regs1[_c1[_pc1 + 1]] = _regs1[_c1[_pc1 + 1]] + _regs1[_c1[_pc1 + 2]]
+                        _pc1 += 3
+                    elif _op31 == 134:
+                        _regs1[_c1[_pc1 + 1]] = _regs1[_c1[_pc1 + 1]] - _regs1[_c1[_pc1 + 2]]
+                        _pc1 += 3
+                    elif _op31 == 144:
+                        _shared59[_c1[_pc1 + 1]].append(_stk1.pop())
+                        _pc1 += 2
+                    elif _op31 == 145:
+                        _stk1.append(_shared59[_c1[_pc1 + 1]].pop())
+                        _pc1 += 2
+                    elif _op31 == 148:
+                        _pc1 += 1
+                        break
+                    elif _op31 == 160:
+                        _loc92[_c1[_pc1 + 2]] = _consts47[_c1[_pc1 + 1]]
+                        _pc1 += 3
+                    elif _op31 == 161:
+                        _stk1.append(_stk1[-1])
+                        _loc92[_c1[_pc1 + 1]] = _stk1.pop()
+                        _pc1 += 2
+                    elif _op31 == 254:
+                        _pc1 += 1
+                    elif _op31 == 255:
+                        return _stk1[-1] if _stk1 else None
+                except Exception as _exc:
+                    if _eh1:
+                        _pc1 = _eh1.pop()
+                        _stk1.append(_exc)
                     else:
-                        if _op20 < 50:
-                            if _op20 < 33:
-                                if _op20 < 26:
-                                    if _op20 < 25:
-                                        if _op20 == 24:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 | _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 25:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 << _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 32:
-                                        if _op20 == 26:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 >> _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 32:
-                                            _stk1.append(-_stk1.pop()); _pc1 += 1
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 48:
-                                    if _op20 < 34:
-                                        if _op20 == 33:
-                                            _stk1.append(~_stk1.pop()); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 34:
-                                            _stk1.append(not _stk1.pop()); _pc1 += 1
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 49:
-                                        if _op20 == 48:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 == _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 49:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 != _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                        else:
-                            if _op20 < 54:
-                                if _op20 < 52:
-                                    if _op20 < 51:
-                                        if _op20 == 50:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 < _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 51:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 > _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 53:
-                                        if _op20 == 52:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 <= _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 53:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 >= _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 56:
-                                    if _op20 < 55:
-                                        if _op20 == 54:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 is _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 55:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 is not _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 64:
-                                        if _op20 == 56:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 in _b15); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 < 65:
-                                            if _op20 == 64:
-                                                _pc1 = (_c1[_pc1+1] | (_c1[_pc1+2] << 8))
-                                            else: _pc1 += 1
-                                        else:
-                                            if _op20 == 65:
-                                                _pc1 = (_c1[_pc1+1] | (_c1[_pc1+2] << 8)) if _stk1.pop() else _pc1 + 3
-                                            else: _pc1 += 1
-                else:
-                    if _op20 < 122:
-                        if _op20 < 87:
-                            if _op20 < 83:
-                                if _op20 < 81:
-                                    if _op20 < 80:
-                                        if _op20 == 66:
-                                            _pc1 = (_c1[_pc1+1] | (_c1[_pc1+2] << 8)) if not _stk1.pop() else _pc1 + 3
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 80:
-                                            _tmp21 = _c1[_pc1+1]
-                                            if _tmp21: _val55 = _stk1[-_tmp21:]; del _stk1[-_tmp21:]
-                                            else: _val55 = []
-                                            _stk1.append(_stk1.pop()(*_val55)); _pc1 += 2
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 82:
-                                        if _op20 == 81:
-                                            _stk1.append(getattr(_stk1.pop(), _names38[_c1[_pc1+1]])); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 82:
-                                            _val55 = _stk1.pop(); setattr(_stk1.pop(), _names38[_c1[_pc1+1]], _val55); _pc1 += 2
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 85:
-                                    if _op20 < 84:
-                                        if _op20 == 83:
-                                            _tmp21 = _c1[_pc1+2]
-                                            _val55 = [_stk1.pop() for _ in range(_tmp21)][::-1]
-                                            _stk1.append(getattr(_stk1.pop(), _names38[_c1[_pc1+1]])(*_val55)); _pc1 += 3
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 84:
-                                            _tmp21 = _c1[_pc1+1]
-                                            if _tmp21: _val55 = _stk1[-_tmp21:]; del _stk1[-_tmp21:]
-                                            else: _val55 = []
-                                            _stk1.append(_val55); _pc1 += 2
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 86:
-                                        if _op20 == 85:
-                                            _tmp21 = _c1[_pc1+1]
-                                            if _tmp21: _val55 = tuple(_stk1[-_tmp21:]); del _stk1[-_tmp21:]
-                                            else: _val55 = ()
-                                            _stk1.append(_val55); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 86:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36[_b15]); _pc1 += 1
-                                        else: _pc1 += 1
-                        else:
-                            if _op20 < 96:
-                                if _op20 < 89:
-                                    if _op20 < 88:
-                                        if _op20 == 87:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _val55 = _stk1.pop(); _a36[_b15] = _val55; _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 88:
-                                            _val55 = list(_stk1.pop())[:_c1[_pc1+1]]; _stk1.extend(reversed(_val55)); _pc1 += 2
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 90:
-                                        if _op20 == 89:
-                                            _tmp21 = _c1[_pc1+1]; _val55 = {}
-                                            for _ in range(_tmp21): _b15 = _stk1.pop(); _a36 = _stk1.pop(); _val55[_a36] = _b15
-                                            _stk1.append(_val55); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 90:
-                                            _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(slice(_a36, _b15)); _pc1 += 1
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 112:
-                                    if _op20 < 97:
-                                        if _op20 == 96:
-                                            _stk1.append(iter(_stk1.pop())); _pc1 += 1
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 97:
-                                            _val55 = next(_stk1[-1], None)
-                                            if _val55 is None: _stk1.pop(); _pc1 = (_c1[_pc1+1] | (_c1[_pc1+2] << 8))
-                                            else: _stk1.append(_val55); _pc1 += 3
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 120:
-                                        if _op20 == 112:
-                                            return _stk1.pop()
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 < 121:
-                                            if _op20 == 120:
-                                                _eh1.append(_c1[_pc1+1] | (_c1[_pc1+2] << 8)); _pc1 += 3
-                                            else: _pc1 += 1
-                                        else:
-                                            if _op20 == 121:
-                                                _eh1.pop(); _pc1 += 1
-                                            else: _pc1 += 1
-                    else:
-                        if _op20 < 144:
-                            if _op20 < 131:
-                                if _op20 < 129:
-                                    if _op20 < 128:
-                                        if _op20 == 122:
-                                            _tmp21 = _c1[_pc1+1] | (_c1[_pc1+2] << 8); _c1[_tmp21] ^= _c1[_pc1+3]; _pc1 += 4
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 128:
-                                            _regs1[_c1[_pc1+1]] = _loc10[_c1[_pc1+2]]; _pc1 += 3
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 130:
-                                        if _op20 == 129:
-                                            _loc10[_c1[_pc1+2]] = _regs1[_c1[_pc1+1]]; _pc1 += 3
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 130:
-                                            _stk1.append(_regs1[_c1[_pc1+1]]); _pc1 += 2
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 133:
-                                    if _op20 < 132:
-                                        if _op20 == 131:
-                                            _regs1[_c1[_pc1+1]] = _stk1.pop(); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 132:
-                                            _regs1[_c1[_pc1+1]] = _regs1[_c1[_pc1+2]]; _pc1 += 3
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 134:
-                                        if _op20 == 133:
-                                            _regs1[_c1[_pc1+1]] = _regs1[_c1[_pc1+1]] + _regs1[_c1[_pc1+2]]; _pc1 += 3
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 134:
-                                            _regs1[_c1[_pc1+1]] = _regs1[_c1[_pc1+1]] - _regs1[_c1[_pc1+2]]; _pc1 += 3
-                                        else: _pc1 += 1
-                        else:
-                            if _op20 < 148:
-                                if _op20 < 146:
-                                    if _op20 < 145:
-                                        if _op20 == 144:
-                                            _shared57[_c1[_pc1+1]].append(_stk1.pop()); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 145:
-                                            _stk1.append(_shared57[_c1[_pc1+1]].pop()); _pc1 += 2
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 147:
-                                        if _op20 == 146:
-                                            _gregs61[_c1[_pc1+1]] = _stk1.pop(); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 147:
-                                            _stk1.append(_gregs61[_c1[_pc1+1]]); _pc1 += 2
-                                        else: _pc1 += 1
-                            else:
-                                if _op20 < 161:
-                                    if _op20 < 160:
-                                        if _op20 == 148:
-                                            _pc1 += 1; break
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 == 160:
-                                            _stk1.append(_loc10[_c1[_pc1+1]]); _b15 = _stk1.pop(); _a36 = _stk1.pop(); _stk1.append(_a36 + _b15); _pc1 += 2
-                                        else: _pc1 += 1
-                                else:
-                                    if _op20 < 254:
-                                        if _op20 == 161:
-                                            _stk1.append(_stk1[-1]); _loc10[_c1[_pc1+1]] = _stk1.pop(); _pc1 += 2
-                                        else: _pc1 += 1
-                                    else:
-                                        if _op20 < 255:
-                                            if _op20 == 254:
-                                                _pc1 += 1
-                                            else: _pc1 += 1
-                                        else:
-                                            if _op20 == 255:
-                                                return _stk1[-1] if _stk1 else None
-                                            else: _pc1 += 1
-              except Exception as _exc:
-                if _eh1: _pc1 = _eh1.pop(); _stk1.append(_exc)
-                else: raise
-        elif _seg_vm81 == 2:
+                        raise
+        elif _seg_vm24 == 2:
             _ic2 = 0
             while _pc2 < len(_c2):
-              try:
-                _ic2 += 1
-                _op20 = _ot2[_c2[_pc2] & 0xFF]
-                _ha212 = [255, 0, 1, 2, 3, 4, 5, 6, 7, 255, 255, 255, 255, 255, 255, 255, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 255, 255, 255, 255, 255, 19, 20, 21, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 22, 23, 24, 25, 26, 27, 28, 29, 30, 255, 255, 255, 255, 255, 255, 255, 31, 32, 33, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 255, 255, 255, 255, 255, 45, 46, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 47, 255, 255, 255, 255, 255, 255, 255, 48, 49, 50, 255, 255, 255, 255, 255, 51, 52, 53, 54, 55, 56, 57, 255, 255, 255, 255, 255, 255, 255, 255, 255, 58, 59, 60, 61, 62, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 64, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 65, 66]
-                _ai287 = _ha212[_op20]
-                if _ai287 == 0:
-                    _stk2.append(_consts19[_c2[_pc2+1]]); _pc2 += 2
-                elif _ai287 == 1:
-                    _stk2.append(_loc10[_c2[_pc2+1]]); _pc2 += 2
-                elif _ai287 == 2:
-                    _loc10[_c2[_pc2+1]] = _stk2.pop(); _pc2 += 2
-                elif _ai287 == 3:
-                    _stk2.append(_gl57[_names38[_c2[_pc2+1]]]); _pc2 += 2
-                elif _ai287 == 4:
-                    _gl57[_names38[_c2[_pc2+1]]] = _stk2.pop(); _pc2 += 2
-                elif _ai287 == 5:
-                    _stk2.append(_stk2[-1]); _pc2 += 1
-                elif _ai287 == 6:
-                    _stk2.pop(); _pc2 += 1
-                elif _ai287 == 7:
-                    _stk2[-1], _stk2[-2] = _stk2[-2], _stk2[-1]; _pc2 += 1
-                elif _ai287 == 8:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 + _b15); _pc2 += 1
-                elif _ai287 == 9:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 - _b15); _pc2 += 1
-                elif _ai287 == 10:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 * _b15); _pc2 += 1
-                elif _ai287 == 11:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 % _b15); _pc2 += 1
-                elif _ai287 == 12:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 // _b15); _pc2 += 1
-                elif _ai287 == 13:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 ** _b15); _pc2 += 1
-                elif _ai287 == 14:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 ^ _b15); _pc2 += 1
-                elif _ai287 == 15:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 & _b15); _pc2 += 1
-                elif _ai287 == 16:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 | _b15); _pc2 += 1
-                elif _ai287 == 17:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 << _b15); _pc2 += 1
-                elif _ai287 == 18:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 >> _b15); _pc2 += 1
-                elif _ai287 == 19:
-                    _stk2.append(-_stk2.pop()); _pc2 += 1
-                elif _ai287 == 20:
-                    _stk2.append(~_stk2.pop()); _pc2 += 1
-                elif _ai287 == 21:
-                    _stk2.append(not _stk2.pop()); _pc2 += 1
-                elif _ai287 == 22:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 == _b15); _pc2 += 1
-                elif _ai287 == 23:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 != _b15); _pc2 += 1
-                elif _ai287 == 24:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 < _b15); _pc2 += 1
-                elif _ai287 == 25:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 > _b15); _pc2 += 1
-                elif _ai287 == 26:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 <= _b15); _pc2 += 1
-                elif _ai287 == 27:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 >= _b15); _pc2 += 1
-                elif _ai287 == 28:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 is _b15); _pc2 += 1
-                elif _ai287 == 29:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 is not _b15); _pc2 += 1
-                elif _ai287 == 30:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 in _b15); _pc2 += 1
-                elif _ai287 == 31:
-                    _pc2 = (_c2[_pc2+1] | (_c2[_pc2+2] << 8))
-                elif _ai287 == 32:
-                    _pc2 = (_c2[_pc2+1] | (_c2[_pc2+2] << 8)) if _stk2.pop() else _pc2 + 3
-                elif _ai287 == 33:
-                    _pc2 = (_c2[_pc2+1] | (_c2[_pc2+2] << 8)) if not _stk2.pop() else _pc2 + 3
-                elif _ai287 == 34:
-                    _tmp21 = _c2[_pc2+1]
-                    if _tmp21: _val55 = _stk2[-_tmp21:]; del _stk2[-_tmp21:]
-                    else: _val55 = []
-                    _stk2.append(_stk2.pop()(*_val55)); _pc2 += 2
-                elif _ai287 == 35:
-                    _stk2.append(getattr(_stk2.pop(), _names38[_c2[_pc2+1]])); _pc2 += 2
-                elif _ai287 == 36:
-                    _val55 = _stk2.pop(); setattr(_stk2.pop(), _names38[_c2[_pc2+1]], _val55); _pc2 += 2
-                elif _ai287 == 37:
-                    _tmp21 = _c2[_pc2+2]
-                    _val55 = [_stk2.pop() for _ in range(_tmp21)][::-1]
-                    _stk2.append(getattr(_stk2.pop(), _names38[_c2[_pc2+1]])(*_val55)); _pc2 += 3
-                elif _ai287 == 38:
-                    _tmp21 = _c2[_pc2+1]
-                    if _tmp21: _val55 = _stk2[-_tmp21:]; del _stk2[-_tmp21:]
-                    else: _val55 = []
-                    _stk2.append(_val55); _pc2 += 2
-                elif _ai287 == 39:
-                    _tmp21 = _c2[_pc2+1]
-                    if _tmp21: _val55 = tuple(_stk2[-_tmp21:]); del _stk2[-_tmp21:]
-                    else: _val55 = ()
-                    _stk2.append(_val55); _pc2 += 2
-                elif _ai287 == 40:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36[_b15]); _pc2 += 1
-                elif _ai287 == 41:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _val55 = _stk2.pop(); _a36[_b15] = _val55; _pc2 += 1
-                elif _ai287 == 42:
-                    _val55 = list(_stk2.pop())[:_c2[_pc2+1]]; _stk2.extend(reversed(_val55)); _pc2 += 2
-                elif _ai287 == 43:
-                    _tmp21 = _c2[_pc2+1]; _val55 = {}
-                    for _ in range(_tmp21): _b15 = _stk2.pop(); _a36 = _stk2.pop(); _val55[_a36] = _b15
-                    _stk2.append(_val55); _pc2 += 2
-                elif _ai287 == 44:
-                    _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(slice(_a36, _b15)); _pc2 += 1
-                elif _ai287 == 45:
-                    _stk2.append(iter(_stk2.pop())); _pc2 += 1
-                elif _ai287 == 46:
-                    _val55 = next(_stk2[-1], None)
-                    if _val55 is None: _stk2.pop(); _pc2 = (_c2[_pc2+1] | (_c2[_pc2+2] << 8))
-                    else: _stk2.append(_val55); _pc2 += 3
-                elif _ai287 == 47:
-                    return _stk2.pop()
-                elif _ai287 == 48:
-                    _eh2.append(_c2[_pc2+1] | (_c2[_pc2+2] << 8)); _pc2 += 3
-                elif _ai287 == 49:
-                    _eh2.pop(); _pc2 += 1
-                elif _ai287 == 50:
-                    _tmp21 = _c2[_pc2+1] | (_c2[_pc2+2] << 8); _c2[_tmp21] ^= _c2[_pc2+3]; _pc2 += 4
-                elif _ai287 == 51:
-                    _regs2[_c2[_pc2+1]] = _loc10[_c2[_pc2+2]]; _pc2 += 3
-                elif _ai287 == 52:
-                    _loc10[_c2[_pc2+2]] = _regs2[_c2[_pc2+1]]; _pc2 += 3
-                elif _ai287 == 53:
-                    _stk2.append(_regs2[_c2[_pc2+1]]); _pc2 += 2
-                elif _ai287 == 54:
-                    _regs2[_c2[_pc2+1]] = _stk2.pop(); _pc2 += 2
-                elif _ai287 == 55:
-                    _regs2[_c2[_pc2+1]] = _regs2[_c2[_pc2+2]]; _pc2 += 3
-                elif _ai287 == 56:
-                    _regs2[_c2[_pc2+1]] = _regs2[_c2[_pc2+1]] + _regs2[_c2[_pc2+2]]; _pc2 += 3
-                elif _ai287 == 57:
-                    _regs2[_c2[_pc2+1]] = _regs2[_c2[_pc2+1]] - _regs2[_c2[_pc2+2]]; _pc2 += 3
-                elif _ai287 == 58:
-                    _shared57[_c2[_pc2+1]].append(_stk2.pop()); _pc2 += 2
-                elif _ai287 == 59:
-                    _stk2.append(_shared57[_c2[_pc2+1]].pop()); _pc2 += 2
-                elif _ai287 == 60:
-                    _gregs61[_c2[_pc2+1]] = _stk2.pop(); _pc2 += 2
-                elif _ai287 == 61:
-                    _stk2.append(_gregs61[_c2[_pc2+1]]); _pc2 += 2
-                elif _ai287 == 62:
-                    _pc2 += 1; break
-                elif _ai287 == 63:
-                    _stk2.append(_loc10[_c2[_pc2+1]]); _b15 = _stk2.pop(); _a36 = _stk2.pop(); _stk2.append(_a36 + _b15); _pc2 += 2
-                elif _ai287 == 64:
-                    _stk2.append(_stk2[-1]); _loc10[_c2[_pc2+1]] = _stk2.pop(); _pc2 += 2
-                elif _ai287 == 65:
-                    _pc2 += 1
-                elif _ai287 == 66:
-                    return _stk2[-1] if _stk2 else None
-                else: _pc2 += 1
-              except Exception as _exc:
-                if _eh2: _pc2 = _eh2.pop(); _stk2.append(_exc)
-                else: raise
-        elif _seg_vm81 == 3:
-            _ic3 = 0
-            while _pc3 < len(_c3):
-              try:
-                _ic3 += 1
-                _op20 = _ot3[_c3[_pc3] & 0xFF]
-                _dt345 = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 7, 16: 8, 17: 9, 18: 10, 19: 11, 20: 12, 21: 13, 22: 14, 23: 15, 24: 16, 25: 17, 26: 18, 32: 19, 33: 20, 34: 21, 48: 22, 49: 23, 50: 24, 51: 25, 52: 26, 53: 27, 54: 28, 55: 29, 56: 30, 64: 31, 65: 32, 66: 33, 80: 34, 81: 35, 82: 36, 83: 37, 84: 38, 85: 39, 86: 40, 87: 41, 88: 42, 89: 43, 90: 44, 96: 45, 97: 46, 112: 47, 120: 48, 121: 49, 122: 50, 128: 51, 129: 52, 130: 53, 131: 54, 132: 55, 133: 56, 134: 57, 144: 58, 145: 59, 146: 60, 147: 61, 148: 62, 160: 63, 161: 64, 254: 65, 255: 66}
-                _hi317 = _dt345.get(_op20, -1)
-                if _hi317 == 0:
-                    _stk3.append(_consts19[_c3[_pc3+1]]); _pc3 += 2
-                elif _hi317 == 1:
-                    _stk3.append(_loc10[_c3[_pc3+1]]); _pc3 += 2
-                elif _hi317 == 2:
-                    _loc10[_c3[_pc3+1]] = _stk3.pop(); _pc3 += 2
-                elif _hi317 == 3:
-                    _stk3.append(_gl57[_names38[_c3[_pc3+1]]]); _pc3 += 2
-                elif _hi317 == 4:
-                    _gl57[_names38[_c3[_pc3+1]]] = _stk3.pop(); _pc3 += 2
-                elif _hi317 == 5:
-                    _stk3.append(_stk3[-1]); _pc3 += 1
-                elif _hi317 == 6:
-                    _stk3.pop(); _pc3 += 1
-                elif _hi317 == 7:
-                    _stk3[-1], _stk3[-2] = _stk3[-2], _stk3[-1]; _pc3 += 1
-                elif _hi317 == 8:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 + _b15); _pc3 += 1
-                elif _hi317 == 9:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 - _b15); _pc3 += 1
-                elif _hi317 == 10:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 * _b15); _pc3 += 1
-                elif _hi317 == 11:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 % _b15); _pc3 += 1
-                elif _hi317 == 12:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 // _b15); _pc3 += 1
-                elif _hi317 == 13:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 ** _b15); _pc3 += 1
-                elif _hi317 == 14:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 ^ _b15); _pc3 += 1
-                elif _hi317 == 15:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 & _b15); _pc3 += 1
-                elif _hi317 == 16:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 | _b15); _pc3 += 1
-                elif _hi317 == 17:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 << _b15); _pc3 += 1
-                elif _hi317 == 18:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 >> _b15); _pc3 += 1
-                elif _hi317 == 19:
-                    _stk3.append(-_stk3.pop()); _pc3 += 1
-                elif _hi317 == 20:
-                    _stk3.append(~_stk3.pop()); _pc3 += 1
-                elif _hi317 == 21:
-                    _stk3.append(not _stk3.pop()); _pc3 += 1
-                elif _hi317 == 22:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 == _b15); _pc3 += 1
-                elif _hi317 == 23:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 != _b15); _pc3 += 1
-                elif _hi317 == 24:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 < _b15); _pc3 += 1
-                elif _hi317 == 25:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 > _b15); _pc3 += 1
-                elif _hi317 == 26:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 <= _b15); _pc3 += 1
-                elif _hi317 == 27:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 >= _b15); _pc3 += 1
-                elif _hi317 == 28:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 is _b15); _pc3 += 1
-                elif _hi317 == 29:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 is not _b15); _pc3 += 1
-                elif _hi317 == 30:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 in _b15); _pc3 += 1
-                elif _hi317 == 31:
-                    _pc3 = (_c3[_pc3+1] | (_c3[_pc3+2] << 8))
-                elif _hi317 == 32:
-                    _pc3 = (_c3[_pc3+1] | (_c3[_pc3+2] << 8)) if _stk3.pop() else _pc3 + 3
-                elif _hi317 == 33:
-                    _pc3 = (_c3[_pc3+1] | (_c3[_pc3+2] << 8)) if not _stk3.pop() else _pc3 + 3
-                elif _hi317 == 34:
-                    _tmp21 = _c3[_pc3+1]
-                    if _tmp21: _val55 = _stk3[-_tmp21:]; del _stk3[-_tmp21:]
-                    else: _val55 = []
-                    _stk3.append(_stk3.pop()(*_val55)); _pc3 += 2
-                elif _hi317 == 35:
-                    _stk3.append(getattr(_stk3.pop(), _names38[_c3[_pc3+1]])); _pc3 += 2
-                elif _hi317 == 36:
-                    _val55 = _stk3.pop(); setattr(_stk3.pop(), _names38[_c3[_pc3+1]], _val55); _pc3 += 2
-                elif _hi317 == 37:
-                    _tmp21 = _c3[_pc3+2]
-                    _val55 = [_stk3.pop() for _ in range(_tmp21)][::-1]
-                    _stk3.append(getattr(_stk3.pop(), _names38[_c3[_pc3+1]])(*_val55)); _pc3 += 3
-                elif _hi317 == 38:
-                    _tmp21 = _c3[_pc3+1]
-                    if _tmp21: _val55 = _stk3[-_tmp21:]; del _stk3[-_tmp21:]
-                    else: _val55 = []
-                    _stk3.append(_val55); _pc3 += 2
-                elif _hi317 == 39:
-                    _tmp21 = _c3[_pc3+1]
-                    if _tmp21: _val55 = tuple(_stk3[-_tmp21:]); del _stk3[-_tmp21:]
-                    else: _val55 = ()
-                    _stk3.append(_val55); _pc3 += 2
-                elif _hi317 == 40:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36[_b15]); _pc3 += 1
-                elif _hi317 == 41:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _val55 = _stk3.pop(); _a36[_b15] = _val55; _pc3 += 1
-                elif _hi317 == 42:
-                    _val55 = list(_stk3.pop())[:_c3[_pc3+1]]; _stk3.extend(reversed(_val55)); _pc3 += 2
-                elif _hi317 == 43:
-                    _tmp21 = _c3[_pc3+1]; _val55 = {}
-                    for _ in range(_tmp21): _b15 = _stk3.pop(); _a36 = _stk3.pop(); _val55[_a36] = _b15
-                    _stk3.append(_val55); _pc3 += 2
-                elif _hi317 == 44:
-                    _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(slice(_a36, _b15)); _pc3 += 1
-                elif _hi317 == 45:
-                    _stk3.append(iter(_stk3.pop())); _pc3 += 1
-                elif _hi317 == 46:
-                    _val55 = next(_stk3[-1], None)
-                    if _val55 is None: _stk3.pop(); _pc3 = (_c3[_pc3+1] | (_c3[_pc3+2] << 8))
-                    else: _stk3.append(_val55); _pc3 += 3
-                elif _hi317 == 47:
-                    return _stk3.pop()
-                elif _hi317 == 48:
-                    _eh3.append(_c3[_pc3+1] | (_c3[_pc3+2] << 8)); _pc3 += 3
-                elif _hi317 == 49:
-                    _eh3.pop(); _pc3 += 1
-                elif _hi317 == 50:
-                    _tmp21 = _c3[_pc3+1] | (_c3[_pc3+2] << 8); _c3[_tmp21] ^= _c3[_pc3+3]; _pc3 += 4
-                elif _hi317 == 51:
-                    _regs3[_c3[_pc3+1]] = _loc10[_c3[_pc3+2]]; _pc3 += 3
-                elif _hi317 == 52:
-                    _loc10[_c3[_pc3+2]] = _regs3[_c3[_pc3+1]]; _pc3 += 3
-                elif _hi317 == 53:
-                    _stk3.append(_regs3[_c3[_pc3+1]]); _pc3 += 2
-                elif _hi317 == 54:
-                    _regs3[_c3[_pc3+1]] = _stk3.pop(); _pc3 += 2
-                elif _hi317 == 55:
-                    _regs3[_c3[_pc3+1]] = _regs3[_c3[_pc3+2]]; _pc3 += 3
-                elif _hi317 == 56:
-                    _regs3[_c3[_pc3+1]] = _regs3[_c3[_pc3+1]] + _regs3[_c3[_pc3+2]]; _pc3 += 3
-                elif _hi317 == 57:
-                    _regs3[_c3[_pc3+1]] = _regs3[_c3[_pc3+1]] - _regs3[_c3[_pc3+2]]; _pc3 += 3
-                elif _hi317 == 58:
-                    _shared57[_c3[_pc3+1]].append(_stk3.pop()); _pc3 += 2
-                elif _hi317 == 59:
-                    _stk3.append(_shared57[_c3[_pc3+1]].pop()); _pc3 += 2
-                elif _hi317 == 60:
-                    _gregs61[_c3[_pc3+1]] = _stk3.pop(); _pc3 += 2
-                elif _hi317 == 61:
-                    _stk3.append(_gregs61[_c3[_pc3+1]]); _pc3 += 2
-                elif _hi317 == 62:
-                    _pc3 += 1; break
-                elif _hi317 == 63:
-                    _stk3.append(_loc10[_c3[_pc3+1]]); _b15 = _stk3.pop(); _a36 = _stk3.pop(); _stk3.append(_a36 + _b15); _pc3 += 2
-                elif _hi317 == 64:
-                    _stk3.append(_stk3[-1]); _loc10[_c3[_pc3+1]] = _stk3.pop(); _pc3 += 2
-                elif _hi317 == 65:
-                    _pc3 += 1
-                elif _hi317 == 66:
-                    return _stk3[-1] if _stk3 else None
-                else: _pc3 += 1
-              except Exception as _exc:
-                if _eh3: _pc3 = _eh3.pop(); _stk3.append(_exc)
-                else: raise
-        elif _seg_vm81 == 4:
-            _ic4 = 0
-            while _pc4 < len(_c4):
-              try:
-                _ic4 += 1
-                _op20 = _ot4[_c4[_pc4] & 0xFF]
-                _ha477 = [255, 0, 1, 2, 3, 4, 5, 6, 7, 255, 255, 255, 255, 255, 255, 255, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 255, 255, 255, 255, 255, 19, 20, 21, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 22, 23, 24, 25, 26, 27, 28, 29, 30, 255, 255, 255, 255, 255, 255, 255, 31, 32, 33, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 255, 255, 255, 255, 255, 45, 46, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 47, 255, 255, 255, 255, 255, 255, 255, 48, 49, 50, 255, 255, 255, 255, 255, 51, 52, 53, 54, 55, 56, 57, 255, 255, 255, 255, 255, 255, 255, 255, 255, 58, 59, 60, 61, 62, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 64, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 65, 66]
-                _ai469 = _ha477[_op20]
-                if _ai469 == 0:
-                    _stk4.append(_consts19[_c4[_pc4+1]]); _pc4 += 2
-                elif _ai469 == 1:
-                    _stk4.append(_loc10[_c4[_pc4+1]]); _pc4 += 2
-                elif _ai469 == 2:
-                    _loc10[_c4[_pc4+1]] = _stk4.pop(); _pc4 += 2
-                elif _ai469 == 3:
-                    _stk4.append(_gl57[_names38[_c4[_pc4+1]]]); _pc4 += 2
-                elif _ai469 == 4:
-                    _gl57[_names38[_c4[_pc4+1]]] = _stk4.pop(); _pc4 += 2
-                elif _ai469 == 5:
-                    _stk4.append(_stk4[-1]); _pc4 += 1
-                elif _ai469 == 6:
-                    _stk4.pop(); _pc4 += 1
-                elif _ai469 == 7:
-                    _stk4[-1], _stk4[-2] = _stk4[-2], _stk4[-1]; _pc4 += 1
-                elif _ai469 == 8:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 + _b15); _pc4 += 1
-                elif _ai469 == 9:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 - _b15); _pc4 += 1
-                elif _ai469 == 10:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 * _b15); _pc4 += 1
-                elif _ai469 == 11:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 % _b15); _pc4 += 1
-                elif _ai469 == 12:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 // _b15); _pc4 += 1
-                elif _ai469 == 13:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 ** _b15); _pc4 += 1
-                elif _ai469 == 14:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 ^ _b15); _pc4 += 1
-                elif _ai469 == 15:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 & _b15); _pc4 += 1
-                elif _ai469 == 16:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 | _b15); _pc4 += 1
-                elif _ai469 == 17:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 << _b15); _pc4 += 1
-                elif _ai469 == 18:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 >> _b15); _pc4 += 1
-                elif _ai469 == 19:
-                    _stk4.append(-_stk4.pop()); _pc4 += 1
-                elif _ai469 == 20:
-                    _stk4.append(~_stk4.pop()); _pc4 += 1
-                elif _ai469 == 21:
-                    _stk4.append(not _stk4.pop()); _pc4 += 1
-                elif _ai469 == 22:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 == _b15); _pc4 += 1
-                elif _ai469 == 23:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 != _b15); _pc4 += 1
-                elif _ai469 == 24:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 < _b15); _pc4 += 1
-                elif _ai469 == 25:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 > _b15); _pc4 += 1
-                elif _ai469 == 26:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 <= _b15); _pc4 += 1
-                elif _ai469 == 27:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 >= _b15); _pc4 += 1
-                elif _ai469 == 28:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 is _b15); _pc4 += 1
-                elif _ai469 == 29:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 is not _b15); _pc4 += 1
-                elif _ai469 == 30:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 in _b15); _pc4 += 1
-                elif _ai469 == 31:
-                    _pc4 = (_c4[_pc4+1] | (_c4[_pc4+2] << 8))
-                elif _ai469 == 32:
-                    _pc4 = (_c4[_pc4+1] | (_c4[_pc4+2] << 8)) if _stk4.pop() else _pc4 + 3
-                elif _ai469 == 33:
-                    _pc4 = (_c4[_pc4+1] | (_c4[_pc4+2] << 8)) if not _stk4.pop() else _pc4 + 3
-                elif _ai469 == 34:
-                    _tmp21 = _c4[_pc4+1]
-                    if _tmp21: _val55 = _stk4[-_tmp21:]; del _stk4[-_tmp21:]
-                    else: _val55 = []
-                    _stk4.append(_stk4.pop()(*_val55)); _pc4 += 2
-                elif _ai469 == 35:
-                    _stk4.append(getattr(_stk4.pop(), _names38[_c4[_pc4+1]])); _pc4 += 2
-                elif _ai469 == 36:
-                    _val55 = _stk4.pop(); setattr(_stk4.pop(), _names38[_c4[_pc4+1]], _val55); _pc4 += 2
-                elif _ai469 == 37:
-                    _tmp21 = _c4[_pc4+2]
-                    _val55 = [_stk4.pop() for _ in range(_tmp21)][::-1]
-                    _stk4.append(getattr(_stk4.pop(), _names38[_c4[_pc4+1]])(*_val55)); _pc4 += 3
-                elif _ai469 == 38:
-                    _tmp21 = _c4[_pc4+1]
-                    if _tmp21: _val55 = _stk4[-_tmp21:]; del _stk4[-_tmp21:]
-                    else: _val55 = []
-                    _stk4.append(_val55); _pc4 += 2
-                elif _ai469 == 39:
-                    _tmp21 = _c4[_pc4+1]
-                    if _tmp21: _val55 = tuple(_stk4[-_tmp21:]); del _stk4[-_tmp21:]
-                    else: _val55 = ()
-                    _stk4.append(_val55); _pc4 += 2
-                elif _ai469 == 40:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36[_b15]); _pc4 += 1
-                elif _ai469 == 41:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _val55 = _stk4.pop(); _a36[_b15] = _val55; _pc4 += 1
-                elif _ai469 == 42:
-                    _val55 = list(_stk4.pop())[:_c4[_pc4+1]]; _stk4.extend(reversed(_val55)); _pc4 += 2
-                elif _ai469 == 43:
-                    _tmp21 = _c4[_pc4+1]; _val55 = {}
-                    for _ in range(_tmp21): _b15 = _stk4.pop(); _a36 = _stk4.pop(); _val55[_a36] = _b15
-                    _stk4.append(_val55); _pc4 += 2
-                elif _ai469 == 44:
-                    _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(slice(_a36, _b15)); _pc4 += 1
-                elif _ai469 == 45:
-                    _stk4.append(iter(_stk4.pop())); _pc4 += 1
-                elif _ai469 == 46:
-                    _val55 = next(_stk4[-1], None)
-                    if _val55 is None: _stk4.pop(); _pc4 = (_c4[_pc4+1] | (_c4[_pc4+2] << 8))
-                    else: _stk4.append(_val55); _pc4 += 3
-                elif _ai469 == 47:
-                    return _stk4.pop()
-                elif _ai469 == 48:
-                    _eh4.append(_c4[_pc4+1] | (_c4[_pc4+2] << 8)); _pc4 += 3
-                elif _ai469 == 49:
-                    _eh4.pop(); _pc4 += 1
-                elif _ai469 == 50:
-                    _tmp21 = _c4[_pc4+1] | (_c4[_pc4+2] << 8); _c4[_tmp21] ^= _c4[_pc4+3]; _pc4 += 4
-                elif _ai469 == 51:
-                    _regs4[_c4[_pc4+1]] = _loc10[_c4[_pc4+2]]; _pc4 += 3
-                elif _ai469 == 52:
-                    _loc10[_c4[_pc4+2]] = _regs4[_c4[_pc4+1]]; _pc4 += 3
-                elif _ai469 == 53:
-                    _stk4.append(_regs4[_c4[_pc4+1]]); _pc4 += 2
-                elif _ai469 == 54:
-                    _regs4[_c4[_pc4+1]] = _stk4.pop(); _pc4 += 2
-                elif _ai469 == 55:
-                    _regs4[_c4[_pc4+1]] = _regs4[_c4[_pc4+2]]; _pc4 += 3
-                elif _ai469 == 56:
-                    _regs4[_c4[_pc4+1]] = _regs4[_c4[_pc4+1]] + _regs4[_c4[_pc4+2]]; _pc4 += 3
-                elif _ai469 == 57:
-                    _regs4[_c4[_pc4+1]] = _regs4[_c4[_pc4+1]] - _regs4[_c4[_pc4+2]]; _pc4 += 3
-                elif _ai469 == 58:
-                    _shared57[_c4[_pc4+1]].append(_stk4.pop()); _pc4 += 2
-                elif _ai469 == 59:
-                    _stk4.append(_shared57[_c4[_pc4+1]].pop()); _pc4 += 2
-                elif _ai469 == 60:
-                    _gregs61[_c4[_pc4+1]] = _stk4.pop(); _pc4 += 2
-                elif _ai469 == 61:
-                    _stk4.append(_gregs61[_c4[_pc4+1]]); _pc4 += 2
-                elif _ai469 == 62:
-                    _pc4 += 1; break
-                elif _ai469 == 63:
-                    _stk4.append(_loc10[_c4[_pc4+1]]); _b15 = _stk4.pop(); _a36 = _stk4.pop(); _stk4.append(_a36 + _b15); _pc4 += 2
-                elif _ai469 == 64:
-                    _stk4.append(_stk4[-1]); _loc10[_c4[_pc4+1]] = _stk4.pop(); _pc4 += 2
-                elif _ai469 == 65:
-                    _pc4 += 1
-                elif _ai469 == 66:
-                    return _stk4[-1] if _stk4 else None
-                else: _pc4 += 1
-              except Exception as _exc:
-                if _eh4: _pc4 = _eh4.pop(); _stk4.append(_exc)
-                else: raise
-        _hb59 = 0
-        _hb59 = (_hb59 + len(_stk0) * 246) & 0xFFFF
-        _hb59 = (_hb59 + len(_stk1) * 148) & 0xFFFF
-        _hb59 = (_hb59 + len(_stk2) * 50) & 0xFFFF
-        _hb59 = (_hb59 + len(_stk3) * 131) & 0xFFFF
-        _hb59 = (_hb59 + len(_stk4) * 62) & 0xFFFF
-        _hb59 = (_hb59 + _pc0 * 184) & 0xFFFF
-        if len(_loc10) != 5: return None
-        _si67 += 1
+                try:
+                    _ic2 += 1
+                    _op31 = _ot2[_c2[_pc2] & 255]
+                    if _op31 == 1:
+                        _stk2.append(_consts47[_c2[_pc2 + 1]])
+                        _pc2 += 2
+                    elif _op31 == 2:
+                        _tmp44 = _loc92[_c2[_pc2 + 1]]
+                        if _tmp44 is _unb75:
+                            raise UnboundLocalError('cannot access local variable')
+                        _stk2.append(_tmp44)
+                        _pc2 += 2
+                    elif _op31 == 3:
+                        _loc92[_c2[_pc2 + 1]] = _stk2.pop()
+                        _pc2 += 2
+                    elif _op31 == 4:
+                        _tmp44 = _names68[_c2[_pc2 + 1]]
+                        if _tmp44 in _gl99:
+                            _stk2.append(_gl99[_tmp44])
+                        elif _tmp44 in _bi42:
+                            _stk2.append(_bi42[_tmp44])
+                        else:
+                            raise NameError("name '%s' is not defined" % _tmp44)
+                        _pc2 += 2
+                    elif _op31 == 5:
+                        _gl99[_names68[_c2[_pc2 + 1]]] = _stk2.pop()
+                        _pc2 += 2
+                    elif _op31 == 6:
+                        _stk2.append(_stk2[-1])
+                        _pc2 += 1
+                    elif _op31 == 7:
+                        _stk2.pop()
+                        _pc2 += 1
+                    elif _op31 == 8:
+                        _stk2[-1], _stk2[-2] = (_stk2[-2], _stk2[-1])
+                        _pc2 += 1
+                    elif _op31 == 16:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 + _b45)
+                        _pc2 += 1
+                    elif _op31 == 17:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 - _b45)
+                        _pc2 += 1
+                    elif _op31 == 18:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 * _b45)
+                        _pc2 += 1
+                    elif _op31 == 19:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 % _b45)
+                        _pc2 += 1
+                    elif _op31 == 20:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 // _b45)
+                        _pc2 += 1
+                    elif _op31 == 21:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 ** _b45)
+                        _pc2 += 1
+                    elif _op31 == 22:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 ^ _b45)
+                        _pc2 += 1
+                    elif _op31 == 23:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 & _b45)
+                        _pc2 += 1
+                    elif _op31 == 24:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 | _b45)
+                        _pc2 += 1
+                    elif _op31 == 25:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 << _b45)
+                        _pc2 += 1
+                    elif _op31 == 26:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 >> _b45)
+                        _pc2 += 1
+                    elif _op31 == 32:
+                        _stk2.append(-_stk2.pop())
+                        _pc2 += 1
+                    elif _op31 == 33:
+                        _stk2.append(~_stk2.pop())
+                        _pc2 += 1
+                    elif _op31 == 34:
+                        _stk2.append(not _stk2.pop())
+                        _pc2 += 1
+                    elif _op31 == 48:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 == _b45)
+                        _pc2 += 1
+                    elif _op31 == 49:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 != _b45)
+                        _pc2 += 1
+                    elif _op31 == 50:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 < _b45)
+                        _pc2 += 1
+                    elif _op31 == 51:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 > _b45)
+                        _pc2 += 1
+                    elif _op31 == 52:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 <= _b45)
+                        _pc2 += 1
+                    elif _op31 == 53:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 >= _b45)
+                        _pc2 += 1
+                    elif _op31 == 54:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 is _b45)
+                        _pc2 += 1
+                    elif _op31 == 55:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 is not _b45)
+                        _pc2 += 1
+                    elif _op31 == 56:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11 in _b45)
+                        _pc2 += 1
+                    elif _op31 == 64:
+                        _pc2 = _c2[_pc2 + 1] | _c2[_pc2 + 2] << 8
+                    elif _op31 == 65:
+                        _pc2 = _c2[_pc2 + 1] | _c2[_pc2 + 2] << 8 if _stk2.pop() else _pc2 + 3
+                    elif _op31 == 66:
+                        _pc2 = _c2[_pc2 + 1] | _c2[_pc2 + 2] << 8 if not _stk2.pop() else _pc2 + 3
+                    elif _op31 == 80:
+                        _tmp44 = _c2[_pc2 + 1]
+                        if _tmp44:
+                            _val41 = _stk2[-_tmp44:]
+                            del _stk2[-_tmp44:]
+                        else:
+                            _val41 = []
+                        _stk2.append(_stk2.pop()(*_val41))
+                        _pc2 += 2
+                    elif _op31 == 81:
+                        _stk2.append(getattr(_stk2.pop(), _names68[_c2[_pc2 + 1]]))
+                        _pc2 += 2
+                    elif _op31 == 82:
+                        _val41 = _stk2.pop()
+                        setattr(_stk2.pop(), _names68[_c2[_pc2 + 1]], _val41)
+                        _pc2 += 2
+                    elif _op31 == 83:
+                        _tmp44 = _c2[_pc2 + 2]
+                        _val41 = [_stk2.pop() for _ in range(_tmp44)][::-1]
+                        _stk2.append(getattr(_stk2.pop(), _names68[_c2[_pc2 + 1]])(*_val41))
+                        _pc2 += 3
+                    elif _op31 == 84:
+                        _tmp44 = _c2[_pc2 + 1]
+                        if _tmp44:
+                            _val41 = _stk2[-_tmp44:]
+                            del _stk2[-_tmp44:]
+                        else:
+                            _val41 = []
+                        _stk2.append(_val41)
+                        _pc2 += 2
+                    elif _op31 == 85:
+                        _tmp44 = _c2[_pc2 + 1]
+                        if _tmp44:
+                            _val41 = tuple(_stk2[-_tmp44:])
+                            del _stk2[-_tmp44:]
+                        else:
+                            _val41 = ()
+                        _stk2.append(_val41)
+                        _pc2 += 2
+                    elif _op31 == 86:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(_a11[_b45])
+                        _pc2 += 1
+                    elif _op31 == 87:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _val41 = _stk2.pop()
+                        _a11[_b45] = _val41
+                        _pc2 += 1
+                    elif _op31 == 88:
+                        _val41 = list(_stk2.pop())
+                        if len(_val41) != _c2[_pc2 + 1]:
+                            raise ValueError('unpack mismatch')
+                        _stk2.extend(reversed(_val41))
+                        _pc2 += 2
+                    elif _op31 == 89:
+                        _tmp44 = _c2[_pc2 + 1]
+                        _val41 = {}
+                        _q136 = [(_stk2.pop(), _stk2.pop()) for _ in range(_tmp44)]
+                        for _q287, _q365 in reversed(_q136):
+                            _val41[_q365] = _q287
+                        _stk2.append(_val41)
+                        _pc2 += 2
+                    elif _op31 == 90:
+                        _b45 = _stk2.pop()
+                        _a11 = _stk2.pop()
+                        _stk2.append(slice(_a11, _b45))
+                        _pc2 += 1
+                    elif _op31 == 96:
+                        _stk2.append(iter(_stk2.pop()))
+                        _pc2 += 1
+                    elif _op31 == 97:
+                        _val41 = next(_stk2[-1], _sent23)
+                        if _val41 is _sent23:
+                            _stk2.pop()
+                            _pc2 = _c2[_pc2 + 1] | _c2[_pc2 + 2] << 8
+                        else:
+                            _stk2.append(_val41)
+                            _pc2 += 3
+                    elif _op31 == 112:
+                        return _stk2.pop()
+                    elif _op31 == 120:
+                        _eh2.append(_c2[_pc2 + 1] | _c2[_pc2 + 2] << 8)
+                        _pc2 += 3
+                    elif _op31 == 121:
+                        _eh2.pop()
+                        _pc2 += 1
+                    elif _op31 == 122:
+                        _tmp44 = _c2[_pc2 + 1] | _c2[_pc2 + 2] << 8
+                        _c2[_tmp44] ^= _c2[_pc2 + 3] ^ _mb2
+                        _pc2 += 4
+                    elif _op31 == 123:
+                        raise _stk2.pop()
+                    elif _op31 == 128:
+                        _tmp44 = _loc92[_c2[_pc2 + 2]]
+                        if _tmp44 is _unb75:
+                            raise UnboundLocalError('cannot access local variable')
+                        _regs2[_c2[_pc2 + 1]] = _tmp44
+                        _pc2 += 3
+                    elif _op31 == 129:
+                        _loc92[_c2[_pc2 + 2]] = _regs2[_c2[_pc2 + 1]]
+                        _pc2 += 3
+                    elif _op31 == 130:
+                        _stk2.append(_regs2[_c2[_pc2 + 1]])
+                        _pc2 += 2
+                    elif _op31 == 131:
+                        _regs2[_c2[_pc2 + 1]] = _stk2.pop()
+                        _pc2 += 2
+                    elif _op31 == 132:
+                        _regs2[_c2[_pc2 + 1]] = _regs2[_c2[_pc2 + 2]]
+                        _pc2 += 3
+                    elif _op31 == 133:
+                        _regs2[_c2[_pc2 + 1]] = _regs2[_c2[_pc2 + 1]] + _regs2[_c2[_pc2 + 2]]
+                        _pc2 += 3
+                    elif _op31 == 134:
+                        _regs2[_c2[_pc2 + 1]] = _regs2[_c2[_pc2 + 1]] - _regs2[_c2[_pc2 + 2]]
+                        _pc2 += 3
+                    elif _op31 == 144:
+                        _shared59[_c2[_pc2 + 1]].append(_stk2.pop())
+                        _pc2 += 2
+                    elif _op31 == 145:
+                        _stk2.append(_shared59[_c2[_pc2 + 1]].pop())
+                        _pc2 += 2
+                    elif _op31 == 148:
+                        _pc2 += 1
+                        break
+                    elif _op31 == 160:
+                        _loc92[_c2[_pc2 + 2]] = _consts47[_c2[_pc2 + 1]]
+                        _pc2 += 3
+                    elif _op31 == 161:
+                        _stk2.append(_stk2[-1])
+                        _loc92[_c2[_pc2 + 1]] = _stk2.pop()
+                        _pc2 += 2
+                    elif _op31 == 254:
+                        _pc2 += 1
+                    elif _op31 == 255:
+                        return _stk2[-1] if _stk2 else None
+                except Exception as _exc:
+                    if _eh2:
+                        _pc2 = _eh2.pop()
+                        _stk2.append(_exc)
+                    else:
+                        raise
+        if len(_loc92) != 5:
+            return None
+        _si37 += 1
+    if _si37 != len(_segs):
+        return None
     return _stk0[-1] if _stk0 else None
-def X4(*_args, **_kwargs):
-    return _vm6350(*_args)
 
-if __name__ == '__main__':
-    a = X3(1, 10)
-    print('Hello,', end=' ')
-    print(f'the solution is {X4(X3(40, 140), X3(40, 140)) + a}.')
+def get_sol(a, b):
+    return _vm117921429(a, b)
+if __name__ == _sd(b'|\xcd\xb4\xaf\xad\x7f\x1d@', b'#\x92\xd9\xce\xc4\x11B\x1f').decode('utf-8'):
+    a = randint(1, 10)
+    print(_sd(b'7\xa6\x18\x15\xc8N', b'\x7f\xc3ty\xa7b').decode('utf-8'), end=_sd(b'\xea', b'\xca').decode('utf-8'))
+    print(f'the solution is {get_sol(randint(40, 140), randint(40, 140)) + a}.')
